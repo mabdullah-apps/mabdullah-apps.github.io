@@ -1,11 +1,11 @@
 {
- "version": "0.5.8",
+ "version": "0.5.9",
  "minShell": 1,
- "bundle": "bundle-0.5.8.json",
- "sum": "42f7ea95",
- "size": 839727,
+ "bundle": "bundle-0.5.9.json",
+ "sum": "a80f4f78",
+ "size": 838656,
  "notes": [
-  "كل أفلام مارفل في مجلد واحد بترتيب صدورها، حذف سلاسل Ip Man و Star Wars و Transformers و Ant-Man، وقائمة السلاسل تبدأ بالأحدث"
+  "حذف سلاسل Die Hard و Jumanji و Singham و وادي الذئاب و Taxi و Night at the Museum و Naruto و النمر الوردي و Ong-Bak من سلاسل الأفلام"
  ],
- "date": "2026-11-29T11:42:28Z"
+ "date": "2026-11-29T11:52:59Z"
 }
