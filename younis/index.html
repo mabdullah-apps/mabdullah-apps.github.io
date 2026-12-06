@@ -378,9 +378,10 @@ const verseText = (s, i) => { let t = s.v[i]; if (i === 0 && s.n !== 1 && t.star
 
 /* ---------- saved progress (this device only) ---------- */
 let S = { done: {}, q: {}, name: '', girl: false, voice: true, allL: false, allQ: false, reciter: RECITERS[0][0], gap: 1 };
-try { const old = JSON.parse(localStorage.getItem('huroof.v1') || 'null'); if (old) { S.done = old.done || {}; S.name = old.name || ''; S.girl = !!old.girl; } } catch (e) {}
+try { const old = JSON.parse(localStorage.getItem('huroof.v1') || 'null'); if (old) { S.done = old.done || {}; S.name = old.name || ''; } } catch (e) {}
 try { const v = JSON.parse(localStorage.getItem('younis.v2') || 'null'); if (v) S = Object.assign(S, v); } catch (e) {}
 const save = () => { try { localStorage.setItem('younis.v2', JSON.stringify(S)); } catch (e) {} };
+if (!S.g3) { S.girl = false; S.g3 = 1; save(); }   /* the test versions could leave the girl setting on: start every child as a boy once; parents can still choose girl */
 try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
 const lDone = i => S.done[i] != null;
 const lFirst = () => { for (let i = 0; i < L.length; i++) if (!lDone(i)) return i; return L.length - 1; };
