@@ -12,6 +12,7 @@
 :root{color-scheme:light;--ink:#2b2140;--muted:#6b6280;--coral:#ff5d73;--coral2:#d63d56;--sun:#ffc93c;--grape:#8a5cf6;--teal:#1fb5a6;--gold:#ffd34d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
+[hidden]{display:none!important}
 body{margin:0;background:#2f6f2a;color:var(--ink);font:500 17px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
@@ -306,6 +307,7 @@ svg{display:block}
 </div>
 
 <script src="data/quran.js"></script>
+<script src="voice/voice.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -392,15 +394,55 @@ const qFirst = () => { for (let k = 0; k < Q.length; k++) if (!qDone(k)) return 
 const qOpen = k => S.allQ || qDone(k) || k <= qFirst();
 const totalStars = () => Object.values(S.done).reduce((a, b) => a + b, 0) + Object.values(S.q).reduce((a, b) => a + (b.stars || 0), 0);
 const G = () => S.girl
-  ? { good: ['أَحْسَنْتِ!', 'رَائِعَة!', 'مُمْتَازَة!', 'يَا لَكِ مِنْ بَطَلَة!'], say: 'قُولِي مَعِي', turn: 'دَوْرُكِ!', again: 'حَاوِلِي مَرَّةً أُخْرَى', hero: 'بَطَلَة', bravo: 'أَحْسَنْتِ', got: 'حَصَلْتِ', tap: 'اِضْغَطِي عَلَى الحَرْفِ لِتَسْمَعِيه', rep: 'اِسْمَعِي ثُمَّ رَدِّدِي', comp: 'أَكْمِلِي الآيَة', listen: 'اِسْتَمِعِي' }
-  : { good: ['أَحْسَنْتَ!', 'رَائِع!', 'مُمْتَاز!', 'يَا لَكَ مِنْ بَطَل!'], say: 'قُلْ مَعِي', turn: 'دَوْرُكَ!', again: 'حَاوِلْ مَرَّةً أُخْرَى', hero: 'بَطَل', bravo: 'أَحْسَنْتَ', got: 'حَصَلْتَ', tap: 'اِضْغَطْ عَلَى الحَرْفِ لِتَسْمَعَه', rep: 'اِسْمَعْ ثُمَّ رَدِّدْ', comp: 'أَكْمِلِ الآيَة', listen: 'اِسْتَمِعْ' };
+  ? { p: 'g', good: ['أَحْسَنْتِ!', 'رَائِعَة!', 'مُمْتَازَة!', 'يَا لَكِ مِنْ بَطَلَة!'], say: 'قُولِي مَعِي', turn: 'دَوْرُكِ!', again: 'حَاوِلِي مَرَّةً أُخْرَى', hero: 'بَطَلَة', bravo: 'أَحْسَنْتِ', got: 'حَصَلْتِ', tap: 'اِضْغَطِي عَلَى الحَرْفِ لِتَسْمَعِيه', rep: 'اِسْمَعِي ثُمَّ رَدِّدِي', comp: 'أَكْمِلِي الآيَة', listen: 'اِسْتَمِعِي',
+      review: 'اِسْتَمِعِي وَرَاجِعِي حِفْظَكِ', press: 'اِضْغَطِي زِرَّ التَّشْغِيل', compx: 'الشَّيْخُ يَقْرَأُ آيَةً، وَأَنْتِ تُكْمِلِينَ الَّتِي بَعْدَهَا', stop: 'تَوَقَّفْنَا. اِضْغَطِي لِلْمُتَابَعَة', memq: 'هَلْ حَفِظْتِ السُّورَة؟ اِضْغَطِي حَفِظْتُهَا', nextv: 'اِسْتَمِعِي، ثُمَّ اخْتَارِي الآيَةَ الَّتِي بَعْدَهَا', star: 'أَحْسَنْتِ! أَضَاءَتْ نَجْمَةُ السُّورَة' }
+  : { p: 'b', good: ['أَحْسَنْتَ!', 'رَائِع!', 'مُمْتَاز!', 'يَا لَكَ مِنْ بَطَل!'], say: 'قُلْ مَعِي', turn: 'دَوْرُكَ!', again: 'حَاوِلْ مَرَّةً أُخْرَى', hero: 'بَطَل', bravo: 'أَحْسَنْتَ', got: 'حَصَلْتَ', tap: 'اِضْغَطْ عَلَى الحَرْفِ لِتَسْمَعَه', rep: 'اِسْمَعْ ثُمَّ رَدِّدْ', comp: 'أَكْمِلِ الآيَة', listen: 'اِسْتَمِعْ',
+      review: 'اِسْتَمِعْ وَرَاجِعْ حِفْظَك', press: 'اِضْغَطْ زِرَّ التَّشْغِيل', compx: 'الشَّيْخُ يَقْرَأُ آيَةً، وَأَنْتَ تُكْمِلُ الَّتِي بَعْدَهَا', stop: 'تَوَقَّفْنَا. اِضْغَطْ لِلْمُتَابَعَة', memq: 'هَلْ حَفِظْتَ السُّورَة؟ اِضْغَطْ حَفِظْتُهَا', nextv: 'اِسْتَمِعْ، ثُمَّ اخْتَرِ الآيَةَ الَّتِي بَعْدَهَا', star: 'أَحْسَنْتَ! أَضَاءَتْ نَجْمَةُ السُّورَة' };
+const goodLine = () => { const g = G(), i = Math.floor(Math.random() * g.good.length); return [g.good[i], `${g.p}_good${i + 1}`]; };
 
-/* ---------- instructions voice: Younis's recorded voice later; the device's Arabic voice for now, always shown in the bubble ---------- */
-const synth = window.speechSynthesis; let arVoice = null, last = '', bubbleEl = $('bubble');
+/* ---------- instructions voice: Younis's recorded clips (voice/*.mp3), the device's Arabic voice only for a line that has no clip; always shown in the bubble ---------- */
+const VO = window.VOICE || {}, VK = {};
+for (const k in VO) VK[VO[k]] = k;
+const VA = new Audio(); VA.preload = 'auto';
+let vEnd = null, vSeq = 0;
+const vurl = k => `voice/${k}.mp3`;
+const clipKeys = (text, keys) => keys ? (keys.every(k => VO[k]) ? keys : null) : (VK[text] ? [VK[text]] : null);
+function stopClip() { const f = vEnd; vEnd = null; try { VA.pause(); } catch (e) {} if (f) f(true); }
+function playClip(k) {
+  return new Promise(res => {
+    stopClip();
+    let done = false, tm = 0;
+    const fin = ok => { if (done) return; done = true; clearTimeout(tm); if (vEnd === fin) vEnd = null; res(ok); };
+    vEnd = fin;
+    VA.onended = () => fin(true); VA.onerror = () => fin(false);
+    VA.onloadedmetadata = () => { if (isFinite(VA.duration)) { clearTimeout(tm); tm = setTimeout(() => fin(true), VA.duration * 1000 + 1500); } };
+    tm = setTimeout(() => fin(false), 8000);
+    try { VA.src = vurl(k); VA.playbackRate = 1; const p = VA.play(); if (p && p.catch) p.catch(() => fin(false)); } catch (e) { fin(false); }
+  });
+}
+function preload(keys) { keys.filter(k => VO[k]).forEach(k => { try { const a = new Audio(); a.preload = 'auto'; a.src = vurl(k); } catch (e) {} }); }
+const synth = window.speechSynthesis; let arVoice = null, last = '', lastKeys = null, bubbleEl = $('bubble');
 const findVoice = () => { try { const v = synth.getVoices().filter(x => /^ar/i.test(x.lang)); arVoice = v.find(x => /SA|EG/i.test(x.lang)) || v[0] || null; } catch (e) {} };
 if (synth) { findVoice(); try { synth.onvoiceschanged = findVoice; } catch (e) {} }
-function say(text, show) {
-  if (show !== false) { last = text; if (bubbleEl) bubbleEl.textContent = strip(text); }
+function say(text, show, keys) {
+  if (show !== false) { last = text; lastKeys = keys || null; if (bubbleEl) bubbleEl.textContent = strip(text); }
+  const ks = S.voice ? clipKeys(text, keys) : null;
+  if (ks) {
+    try { synth && synth.cancel(); } catch (e) {}
+    const my = ++vSeq;
+    return (async () => {
+      for (const k of ks) {
+        if (my !== vSeq) return;
+        const ok = await playClip(k);
+        if (my !== vSeq) return;
+        if (!ok) { await ttsSay(text); return; }
+      }
+    })();
+  }
+  vSeq++; stopClip();
+  return ttsSay(text);
+}
+function ttsSay(text) {
   return new Promise(res => {
     const guess = 700 + strip(text).length * 95;
     if (!S.voice || !synth) { setTimeout(res, Math.min(2400, guess)); return; }
@@ -415,8 +457,8 @@ function say(text, show) {
     } catch (e) { setTimeout(res, 1200); }
   });
 }
-const hush = () => { try { synth && synth.cancel(); } catch (e) {} };
-document.querySelectorAll('.again').forEach(b => b.onclick = () => { if (last) say(last); });
+const hush = () => { vSeq++; stopClip(); try { synth && synth.cancel(); } catch (e) {} };
+document.querySelectorAll('.again').forEach(b => b.onclick = () => { if (last) say(last, true, lastKeys); });
 let ac = null;
 function tone(seq) {
   try {
@@ -464,8 +506,9 @@ function homeStats() {
   $('lBar').style.width = (ln / L.length * 100) + '%'; $('lProg').textContent = `${ln} من ${L.length} حرفاً`;
   $('qBar').style.width = (qn / Q.length * 100) + '%'; $('qProg').textContent = `${qn} من ${Q.length} سورة`;
 }
-$('goL').onclick = () => { SFX.pop(); setView('lview'); };
-$('goQ').onclick = () => { SFX.pop(); setView('qview'); };
+$('goL').onclick = () => { SFX.pop(); setView('lview'); say('هَيَّا إِلَى رِحْلَةِ الحُرُوف!', false); };
+$('goQ').onclick = () => { SFX.pop(); setView('qview'); say('هَيَّا إِلَى سَمَاءِ السُّوَر!', false); };
+$('top').addEventListener('click', e => { if (view === 'home' && e.target.closest('.face')) { SFX.pop(); boing(e.target.closest('.face')); say('مَرْحَبًا! أَنَا يُونُس. مَاذَا نَتَعَلَّمُ اليَوْم؟', false); } });
 function show(id) { ['stage', 'surah', 'quiz', 'album', 'parents'].forEach(s => $(s).hidden = s !== id); }
 
 /* ---------- maps ---------- */
@@ -544,7 +587,12 @@ $('closePa').onclick = () => { show(''); setView(view); };
 let cur = 0, step = 0, flow = 0, stStars = 0;
 const body = $('stBody'), foot = $('foot');
 const alive = t => t === flow && !$('stage').hidden;
-function openStation(i) { cur = i; step = 0; stStars = 0; $('stStars').textContent = 0; bubbleEl = $('bubble'); show('stage'); renderStep(); }
+function openStation(i) {
+  cur = i; step = 0; stStars = 0; $('stStars').textContent = 0; bubbleEl = $('bubble');
+  const n = String(i + 1).padStart(2, '0'), p = G().p;
+  preload(['intro', 'sound', 'w1', 'w2', 'w3', 'qletter', 'qpic'].map(x => `l${n}_${x}`).concat(['n_words', `${p}_tap`, `${p}_say`, `${p}_turn`, `${p}_again`, `${p}_fin`, `${p}_good1`, `${p}_good2`, `${p}_good3`, `${p}_good4`]));
+  show('stage'); renderStep();
+}
 function nextBtn(t) { if (!alive(t)) return; foot.innerHTML = `<button class="go pop" id="nextB"><span>التالي</span>${ICON.next}</button>`; $('nextB').onclick = () => { SFX.pop(); step++; renderStep(); }; }
 function renderStep() {
   const t = ++flow;
@@ -568,7 +616,7 @@ async function step1(t) {
   const cards = [...body.querySelectorAll('.wc')];
   const lit = c => cards.forEach(x => x.classList.toggle('lit', x === c));
   cards.forEach(c => c.onclick = () => { SFX.pop(); lit(c); say(w[+c.dataset.k][1]); });
-  await say(`كَلِمَاتٌ تَبْدَأُ بِحَرْفِ ${l[1]}`);
+  await say('كَلِمَاتٌ تَبْدَأُ بِهٰذَا الحَرْف');
   for (const c of cards) { if (!alive(t)) return; lit(c); await say(w[+c.dataset.k][1]); await wait(250); }
   nextBtn(t);
 }
@@ -616,7 +664,7 @@ async function step4(t) {
   if (nx >= 0) $('goNext').onclick = () => { SFX.pop(); openStation(nx); };
   $('goMap').onclick = backToMap;
   SFX.win(); rain();
-  await say(`${g.bravo} يَا ${S.name || g.hero}! ${g.got} عَلَى مُلْصَقٍ جَدِيد`);
+  await say(`${g.bravo} يَا ${S.name || g.hero}! ${g.got} عَلَى مُلْصَقٍ جَدِيد`, true, [`${g.p}_fin`]);
 }
 
 /* ---------- a surah: real recitation verse by verse (EveryAyah), listen, listen and repeat, complete with the sheikh ---------- */
@@ -653,7 +701,8 @@ function openSurah(k) {
     su.v.map((_, i) => `<button class="ay" data-i="${i}"><span class="tx">${verseText(su, i)}<span class="an">${arn(i + 1)}</span></span></button>`).join('');
   $('qlist').scrollTop = 0;
   renderDock(); show('surah');
-  say(r.mem ? `سُورَةُ ${su.name}. ${G().listen} وَرَاجِعْ حِفْظَك` : `سُورَةُ ${su.name}. اِضْغَطْ زِرَّ التَّشْغِيل`);
+  const g = G(); preload([`s${p3(su.n)}`, `${g.p}_review`, `${g.p}_press`, `${g.p}_turn`, `${g.p}_comp`, `${g.p}_memq`]);
+  say(`سُورَةُ ${su.name}. ${r.mem ? g.review : g.press}`, true, [`s${p3(su.n)}`, `${g.p}_${r.mem ? 'review' : 'press'}`]);
 }
 function renderDock() {
   $('modes').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === M.mode));
@@ -662,10 +711,10 @@ function renderDock() {
   $('playBtn').innerHTML = playing ? ICON.pause : ICON.play;
 }
 $('modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; SFX.pop(); M.mode = b.dataset.m; stopRun(); renderDock();
-  say(M.mode === 'listen' ? G().listen : M.mode === 'repeat' ? G().rep : `${G().comp}: الشَّيْخُ يَقْرَأُ آيَةً وَأَنْتَ تُكْمِلُ الَّتِي بَعْدَهَا`); };
+  say(M.mode === 'listen' ? G().listen : M.mode === 'repeat' ? G().rep : G().compx); };
 $('repChip').onclick = () => { SFX.pop(); M.rep = M.rep === 1 ? 3 : M.rep === 3 ? 5 : 1; renderDock(); };
 $('slowChip').onclick = () => { SFX.pop(); M.slow = !M.slow; AU.playbackRate = M.slow ? .78 : 1; renderDock(); };
-$('playBtn').onclick = () => { if (playing) { stopRun(); say('تَوَقَّفْنَا. اِضْغَطْ لِلْمُتَابَعَة'); } else runFrom(curV >= 0 && curV < su.v.length - 1 ? curV : 0, true); };
+$('playBtn').onclick = () => { if (playing) { stopRun(); say(G().stop); } else runFrom(curV >= 0 && curV < su.v.length - 1 ? curV : 0, true); };
 $('qlist').onclick = e => { const b = e.target.closest('.ay'); if (!b) return; runFrom(+b.dataset.i, false); };
 function stopRun() { qflow++; playing = false; stopAudio(); marks(-1); renderDock(); }
 function marks(i, turn, hide) {
@@ -704,7 +753,7 @@ async function runFrom(start, toEnd) {
       await wait(250); if (!qalive(t)) return;
     }
     playing = false; renderDock(); marks(-1);
-    if (toEnd) { curV = -1; SFX.yes(); say(`${pick(G().good)} هَلْ حَفِظْتَ السُّورَة؟ اِضْغَطْ حَفِظْتُهَا`); const mc = $('memChip'); boing(mc); }
+    if (toEnd) { curV = -1; SFX.yes(); const g = G(), [gt, gk] = goodLine(); say(`${gt} ${g.memq}`, true, [gk, `${g.p}_memq`]); const mc = $('memChip'); boing(mc); }
   } catch (e) {
     if (!qalive(t)) return;
     playing = false; renderDock(); marks(-1);
@@ -744,7 +793,7 @@ async function runQuiz(t) {
     } else {
       body.innerHTML = `<div class="qhead">${Z.kind === 'next' ? 'اسمع الآية، ثم اختر الآية التي بعدها' : `أين أول آية في سورة ${su.name}؟`}</div>${Z.kind === 'next' ? `<button class="go gold" id="zPlay">${ICON.play}<span>اسمع الآية</span></button>` : ''}<div class="qopts">${Z.opts.map(([s, i]) => `<button class="qo" data-s="${s}" data-i="${i}"><span class="lis" data-s="${s}" data-i="${i}">${ICON.play}</span><span class="tx">${verseText(Q[s], i)}</span></button>`).join('')}</div>`;
       if (Z.kind === 'next') $('zPlay').onclick = () => playUrl(aurl(su.n, Z.k + 1)).catch(() => {});
-      await say(Z.kind === 'next' ? 'اِسْتَمِعْ، ثُمَّ اخْتَرِ الآيَةَ الَّتِي بَعْدَهَا' : `أَيْنَ أَوَّلُ آيَةٍ فِي سُورَةِ ${su.name}؟`); if (!zalive(t)) return;
+      await say(Z.kind === 'next' ? G().nextv : 'أَيْنَ أَوَّلُ آيَةٍ فِي هٰذِهِ السُّورَة؟'); if (!zalive(t)) return;
       if (Z.kind === 'next') { try { await playUrl(aurl(su.n, Z.k + 1)); } catch (e) {} }
     }
     if (!zalive(t)) return;
@@ -768,7 +817,7 @@ async function runQuiz(t) {
     $('qzFoot').innerHTML = (nk >= 0 ? `<button class="go" id="zNext"><span>السورة التالية</span>${ICON.next}</button>` : '') + `<button class="go alt" id="zMap"><span>السماء</span></button>`;
     if (nk >= 0) $('zNext').onclick = () => { SFX.pop(); zflow++; openSurah(nk); };
     $('zMap').onclick = () => { zflow++; backToMap(); };
-    SFX.win(); rain(); say(`${G().bravo}! أَضَاءَتْ نَجْمَةُ سُورَةِ ${su.name}`);
+    SFX.win(); rain(); say(G().star);
   } else {
     body.innerHTML = `<div class="fin">${IMG(passed ? 'd-trophy' : 'd-heart', 'pic', 'width:150px;height:150px')}<h3>${zScore} من ${qs.length}</h3><p>${passed ? 'إجابات رائعة!' : 'نسمع السورة مرة أخرى ثم نحاول'}</p></div>`;
     $('qzFoot').innerHTML = `<button class="go" id="zBack"><span>رجوع للسورة</span></button>`;
@@ -813,7 +862,7 @@ function panel() {
     <div class="pcard"><h4>القارئ</h4><div class="rlist">${RECITERS.map(r => `<button data-r="${r[0]}" class="${S.reciter === r[0] ? 'on' : ''}"><span>${r[1]}<small style="display:block">${r[2]}</small></span></button>`).join('')}</div>
       <div class="prow" style="margin-top:8px"><span>الوقفة بين التكرارات</span></div><div class="seg" id="gapSeg">${[.5, 1, 2].map(v => `<button data-g="${v}" class="${S.gap === v ? 'on' : ''}">${v === .5 ? 'نصف ثانية' : v === 1 ? 'ثانية' : 'ثانيتان'}</button>`).join('')}</div></div>
     <div class="pcard"><h4>الإعدادات</h4>
-      ${tog('optVoice', S.voice, 'صوت التعليمات', synth ? (arVoice ? 'صوت الجهاز مؤقتاً حتى يُسجَّل صوت يونس' : 'لا يوجد صوت عربي على هذا الجهاز: تظهر الجمل مكتوبة') : 'هذا المتصفح لا يدعم الصوت')}
+      ${tog('optVoice', S.voice, 'صوت يونس', Object.keys(VO).length ? 'يونس يقرأ التعليمات والكلمات بصوته، والجمل تظهر مكتوبة أيضاً' : synth ? (arVoice ? 'صوت الجهاز مؤقتاً حتى يُسجَّل صوت يونس' : 'لا يوجد صوت عربي على هذا الجهاز: تظهر الجمل مكتوبة') : 'هذا المتصفح لا يدعم الصوت')}
       ${tog('optAllL', S.allL, 'فتح كل الحروف', 'للتجربة: يدخل الطفل أي حرف')}
       ${tog('optAllQ', S.allQ, 'فتح كل السور', 'للتجربة: يدخل الطفل أي سورة')}
       <div class="prow"><span>مسح التقدّم<small>يرجع الطفل للبداية في الحروف والسور</small></span><button class="go alt" id="reset" style="font-size:17px;padding:8px 18px 6px"><span class="danger">مسح</span></button></div>
