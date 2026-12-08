@@ -232,6 +232,39 @@ svg{display:block}
 .danger{color:var(--coral2);font-weight:800}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
 @media (min-width:561px){body{background:radial-gradient(circle at 50% 0,#3f8f33,#245a20)}}
+/* wide, short screens (the car screen, a phone or tablet held sideways): use the whole width,
+   cards side by side, and in a lesson or a surah Younis and the buttons on one side, the content on the other */
+@media (orientation:landscape) and (max-height:640px) and (min-width:700px){
+  #app{max-width:none}
+  .top{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}
+  .face{width:42px;height:42px}.face img{width:38px;height:38px}
+  .ib{width:42px;height:42px}
+  #home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-content:start;padding-top:10px}
+  #home .hero,#home .soon{grid-column:1/-1}
+  .hero{margin:0}
+  .hero .kid{width:76px;height:76px}
+  .hero .wave{width:38px;height:38px;margin:0 -24px 36px 0}
+  .say{margin-bottom:16px;font-size:19px;padding:8px 14px}
+  .wcard{margin:0;min-height:172px}
+  .wcard small{max-width:60%}
+  #stage,#quiz,#surah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar" "guide body" "foot body"}
+  .screen>.bar{grid-area:bar;padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:4px}
+  .screen>.guide{grid-area:guide;align-self:start;padding-top:8px}
+  .screen>.stbody,.screen>.qlist{grid-area:body;padding-top:6px}
+  .screen>.foot{grid-area:foot;min-height:0;align-self:end;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  #surah>.dock{grid-area:foot;align-self:end;margin:0 12px 10px;border-radius:24px;padding-bottom:12px}
+  .bigL{width:min(250px,56vh);font-size:min(178px,40vh)}
+  .wc img{width:min(14vw,26vh,112px);height:min(14vw,26vh,112px)}
+  .wc b{font-size:min(32px,7vh)}
+  .mic{width:min(200px,44vh);height:min(200px,44vh)}
+  .mic .ltr{font-size:min(104px,23vh)}
+  .mic img{width:min(140px,30vh);height:min(140px,30vh)}
+  .opt{width:min(124px,26vh)}
+  .sticker{width:min(210px,44vh);height:min(210px,44vh)}
+  .sticker img{width:70%;height:70%}
+  .bigstar{width:min(190px,40vh);height:min(190px,40vh)}
+  .fin h3{font-size:28px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -672,7 +705,9 @@ const AU = new Audio(); AU.preload = 'auto';
 let su = null, sk = 0, qflow = 0, playing = false, curV = -1;
 const M = { mode: 'listen', rep: 1, slow: false };
 const p3 = n => String(n).padStart(3, '0');
-const aurl = (s, a) => `https://everyayah.com/data/${S.reciter}/${p3(s)}${p3(a)}.mp3`;
+/* a reciter the app carries inside it (the car build) plays from the app itself, without internet */
+const LOCALQ = (window.APP && window.APP.localQuran) || [];
+const aurl = (s, a) => LOCALQ.includes(S.reciter) ? `quran/${S.reciter}/${p3(s)}${p3(a)}.mp3` : `https://everyayah.com/data/${S.reciter}/${p3(s)}${p3(a)}.mp3`;
 const qalive = t => t === qflow && !$('surah').hidden;
 function stopAudio() { try { AU.pause(); AU.removeAttribute('src'); AU.load(); } catch (e) {} }
 function playUrl(u) {
@@ -859,7 +894,7 @@ function panel() {
       <div class="lgrid">${L.map((l, i) => `<div class="lg${lDone(i) ? ' d' : i === f ? ' n' : ''}" title="${strip(l[1])}">${l[0]}</div>`).join('')}</div></div>
     <div class="pcard"><h4>القرآن</h4><div class="tiles"><div class="tile"><b>${qn}</b>من ${Q.length} سورة</div><div class="tile"><b>${Object.values(S.q).reduce((a, b) => a + (b.stars || 0), 0)}</b>نجمة</div><div class="tile"><b>${reps}</b>آية مسموعة</div></div>
       <div class="qgrid">${Q.map((s, k) => `<div class="qg${qDone(k) ? ' d' : k === qf ? ' n' : ''}">${s.name}</div>`).join('')}</div></div>
-    <div class="pcard"><h4>القارئ</h4><div class="rlist">${RECITERS.map(r => `<button data-r="${r[0]}" class="${S.reciter === r[0] ? 'on' : ''}"><span>${r[1]}<small style="display:block">${r[2]}</small></span></button>`).join('')}</div>
+    <div class="pcard"><h4>القارئ</h4><div class="rlist">${RECITERS.map(r => `<button data-r="${r[0]}" class="${S.reciter === r[0] ? 'on' : ''}"><span>${r[1]}<small style="display:block">${r[2]}${LOCALQ.includes(r[0]) ? ' · يعمل دون إنترنت' : ''}</small></span></button>`).join('')}</div>
       <div class="prow" style="margin-top:8px"><span>الوقفة بين التكرارات</span></div><div class="seg" id="gapSeg">${[.5, 1, 2].map(v => `<button data-g="${v}" class="${S.gap === v ? 'on' : ''}">${v === .5 ? 'نصف ثانية' : v === 1 ? 'ثانية' : 'ثانيتان'}</button>`).join('')}</div></div>
     <div class="pcard"><h4>الإعدادات</h4>
       ${tog('optVoice', S.voice, 'صوت يونس', Object.keys(VO).length ? 'يونس يقرأ التعليمات والكلمات بصوته، والجمل تظهر مكتوبة أيضاً' : synth ? (arVoice ? 'صوت الجهاز مؤقتاً حتى يُسجَّل صوت يونس' : 'لا يوجد صوت عربي على هذا الجهاز: تظهر الجمل مكتوبة') : 'هذا المتصفح لا يدعم الصوت')}
@@ -881,6 +916,15 @@ function panel() {
   };
 }
 
+/* the Android app: the Back button steps back one screen (false = already home, the app closes),
+   and everything goes quiet when the app is left */
+window.appBack = () => {
+  for (const [sec, btn] of [['quiz', 'closeQz'], ['stage', 'closeSt'], ['surah', 'closeSu'], ['album', 'closeAl'], ['parents', 'closePa']])
+    if (!$(sec).hidden) { $(btn).click(); return true; }
+  if (view !== 'home') { setView('home'); return true; }
+  return false;
+};
+window.appPause = () => { try { hush(); } catch (e) {} try { if (playing) stopRun(); } catch (e) {} };
 function start(d) { if (d && d.done) S = Object.assign(S, d); setView('home'); }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
