@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#7cc8ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="يونس"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>html,body{margin:0}[hidden]{display:none!important}:root{padding:0}</style></head><body><title>تطبيق يونس</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>(function(){var m=document.querySelector("meta[name=viewport]");if(!m)return;function fit(){var a=screen.width,b=screen.height,s=Math.min(a,b),l=Math.max(a,b),c;if(s<700)c="width=device-width,initial-scale=1,viewport-fit=cover";else{var p=matchMedia("(orientation: portrait)").matches,w=p?560:Math.round(560*l/s),k=(s/560).toFixed(3);c="width="+w+",initial-scale="+k+",minimum-scale="+k+",maximum-scale="+k+",user-scalable=no,viewport-fit=cover"}if(m.getAttribute("content")!==c)m.setAttribute("content",c)}fit();addEventListener("orientationchange",function(){setTimeout(fit,60)});addEventListener("resize",fit)})()</script><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#7cc8ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="يونس"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>html,body{margin:0}[hidden]{display:none!important}:root{padding:0}</style></head><body><title>تطبيق يونس</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -252,6 +252,7 @@ svg{display:block}
   .screen>.guide{grid-area:guide;align-self:start;padding-top:8px}
   .screen>.stbody,.screen>.qlist{grid-area:body;padding-top:6px}
   .screen>.foot{grid-area:foot;min-height:0;align-self:end;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  #surah{grid-template-columns:minmax(420px,1fr) minmax(0,1.3fr)}
   #surah>.dock{grid-area:foot;align-self:end;margin:0 12px 10px;border-radius:24px;padding-bottom:12px}
   .bigL{width:min(250px,56vh);font-size:min(178px,40vh)}
   .wc img{width:min(14vw,26vh,112px);height:min(14vw,26vh,112px)}
@@ -717,6 +718,8 @@ function playUrl(u) {
     try { const p = AU.play(); if (p && p.catch) p.catch(rej); } catch (e) { rej(e); }
   });
 }
+/* a verse played on a tap: Younis stops talking first */
+const recite = u => { hush(); return playUrl(u); };
 const durCache = {};
 function verseDur(i) {
   const u = aurl(su.n, i + 1);
@@ -771,7 +774,8 @@ async function childTurn(i, t, hide, dur) {
   marks(i); return true;
 }
 async function runFrom(start, toEnd) {
-  const t = ++qflow; playing = true; renderDock();
+  /* the recitation starts: Younis stops talking at once (no voice over the sheikh) */
+  const t = ++qflow; hush(); playing = true; renderDock();
   try {
     if (toEnd && start === 0 && su.n !== 1 && su.n !== 9) { marks(-1); bubbleEl.textContent = strip(BASM); await playUrl(aurl(1, 1)); if (!qalive(t)) return; }
     const end = toEnd ? su.v.length : start + 1;
@@ -780,7 +784,7 @@ async function runFrom(start, toEnd) {
       if (M.mode === 'complete' && toEnd && (i - start) % 2 === 1) { const d = await verseDur(i); if (!qalive(t)) return; if (!await childTurn(i, t, true, d)) return; continue; }
       for (let r = 0; r < M.rep; r++) {
         marks(i); bubbleEl.textContent = `الآية ${i + 1}${M.rep > 1 ? ' · المرة ' + (r + 1) + ' من ' + M.rep : ''}`;
-        await playUrl(aurl(su.n, i + 1)); if (!qalive(t)) return;
+        hush(); await playUrl(aurl(su.n, i + 1)); if (!qalive(t)) return;
         tally(i);
         if (M.mode === 'repeat') { if (!await childTurn(i, t, false, AU.duration || 3)) return; }
         else if (r < M.rep - 1) { await wait(S.gap * 1000); if (!qalive(t)) return; }
@@ -822,19 +826,19 @@ async function runQuiz(t) {
     let first = true, ok = false;
     if (Z.kind === 'which') {
       body.innerHTML = `<div class="qhead">من أي سورة هذه الآية؟</div><button class="go gold" id="zPlay">${ICON.play}<span>اسمع الآية</span></button><div class="qopts">${Z.opts.map(i => `<button class="qo" data-s="${i}"><span class="nm">سورة ${Q[i].name}</span></button>`).join('')}</div>`;
-      $('zPlay').onclick = () => playUrl(aurl(su.n, Z.k + 1)).catch(() => {});
+      $('zPlay').onclick = () => recite(aurl(su.n, Z.k + 1)).catch(() => {});
       await say('مِنْ أَيِّ سُورَةٍ هٰذِهِ الآيَة؟'); if (!zalive(t)) return;
       try { await playUrl(aurl(su.n, Z.k + 1)); } catch (e) {}
     } else {
       body.innerHTML = `<div class="qhead">${Z.kind === 'next' ? 'اسمع الآية، ثم اختر الآية التي بعدها' : `أين أول آية في سورة ${su.name}؟`}</div>${Z.kind === 'next' ? `<button class="go gold" id="zPlay">${ICON.play}<span>اسمع الآية</span></button>` : ''}<div class="qopts">${Z.opts.map(([s, i]) => `<button class="qo" data-s="${s}" data-i="${i}"><span class="lis" data-s="${s}" data-i="${i}">${ICON.play}</span><span class="tx">${verseText(Q[s], i)}</span></button>`).join('')}</div>`;
-      if (Z.kind === 'next') $('zPlay').onclick = () => playUrl(aurl(su.n, Z.k + 1)).catch(() => {});
+      if (Z.kind === 'next') $('zPlay').onclick = () => recite(aurl(su.n, Z.k + 1)).catch(() => {});
       await say(Z.kind === 'next' ? G().nextv : 'أَيْنَ أَوَّلُ آيَةٍ فِي هٰذِهِ السُّورَة؟'); if (!zalive(t)) return;
       if (Z.kind === 'next') { try { await playUrl(aurl(su.n, Z.k + 1)); } catch (e) {} }
     }
     if (!zalive(t)) return;
     await new Promise(res => { body.querySelectorAll('.qo').forEach(b => b.onclick = async e => {
       const lis = e.target.closest('.lis');
-      if (lis) { e.stopPropagation(); playUrl(aurl(Q[+lis.dataset.s].n, +lis.dataset.i + 1)).catch(() => {}); return; }
+      if (lis) { e.stopPropagation(); recite(aurl(Q[+lis.dataset.s].n, +lis.dataset.i + 1)).catch(() => {}); return; }
       if (b.disabled || ok) return;
       const right = Z.kind === 'which' ? +b.dataset.s === sk : (+b.dataset.s === Z.right[0] && +b.dataset.i === Z.right[1]);
       if (right) { ok = true; stopAudio(); b.classList.add('ok'); SFX.yes(); if (first) { zStars++; zScore++; $('qzStars').textContent = zStars; burst(b); } await say(pick(G().good)); res(); }
