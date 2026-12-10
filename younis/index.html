@@ -27,7 +27,11 @@ svg{display:block}
 .face img{width:44px;height:44px;margin-top:4px}
 .brand b{display:block;font-size:21px;font-weight:800;line-height:1.1;white-space:nowrap}
 .brand small{display:block;font-size:14px;font-weight:700;opacity:.8;white-space:nowrap}
-.tools{display:flex;align-items:center;gap:8px}
+.brand{min-width:0;flex:1 1 auto}
+.brand>div{min-width:0}
+.brand b,.brand small{overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+@media (max-width:420px){.top{gap:6px}.tools{gap:6px}.top .ib{width:42px;height:42px}.top .pill{font-size:17px;padding:3px 10px 3px 6px}.top .pill img{width:22px;height:22px}.brand{gap:8px}.brand b{font-size:19px}.brand small{font-size:13px}}
 .pill{display:flex;align-items:center;gap:4px;background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px 4px 8px;font-weight:800;font-size:19px;box-shadow:0 3px 0 rgba(43,33,64,.15);white-space:nowrap}
 .pill img{width:26px;height:26px}
 .ib{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#eef3fb);display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(43,33,64,.18)}
@@ -139,7 +143,9 @@ svg{display:block}
 .fin p{margin:0;font-size:19px;color:var(--muted);font-weight:700}
 .night .fin p{color:#c9cdf5}
 .sticker{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f4f0fb);display:grid;place-items:center;position:relative;box-shadow:0 0 0 8px #fff,0 0 0 14px var(--c),0 16px 0 rgba(43,33,64,.15);animation:reveal .9s cubic-bezier(.2,1.5,.4,1)}
-.sticker img{width:150px;height:150px}
+.sticker img{width:150px;height:150px;object-fit:contain}
+.sticker.pp img:not(.party){width:164px;height:172px}
+.fin .sticker.pp img[src*="/t-"]{width:min(136px,29vh);height:min(136px,29vh);border-radius:24px}
 .sticker .party{position:absolute;width:70px;height:70px;top:-20px}
 .sticker .party.a{right:-36px}
 .sticker .party.b{left:-36px;transform:scaleX(-1)}
@@ -232,6 +238,69 @@ svg{display:block}
 .danger{color:var(--coral2);font-weight:800}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
 @media (min-width:561px){body{background:radial-gradient(circle at 50% 0,#3f8f33,#245a20)}}
+/* prayer journey */
+.wcard.dawn{--sh:#c4523f;background:radial-gradient(120% 80% at 20% 0,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(160deg,#ffb35c,#f0645a)}
+#pmap{background:#121a4d}
+.st.p{width:98px;height:98px;padding:0}
+.st.p img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:76%;max-height:78%;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.st.p.lock img{filter:grayscale(1) opacity(.5)}
+.st .lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:14px;background:#fff;color:var(--ink);font:800 15px/1.2 "Baloo Bhaijaan 2",sans-serif;padding:4px 12px 2px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.18);text-shadow:none}
+.st.p.lock .lbl{background:rgba(255,255,255,.75);color:#6b6280}
+.pose{position:relative;width:min(84vw,340px);height:min(60vw,250px);display:flex;align-items:flex-end;justify-content:center;flex:none}
+.pose::before{content:"";position:absolute;left:2%;right:2%;bottom:-4%;top:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.55) 62%,rgba(255,255,255,0))}
+.pose img{position:relative;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 8px rgba(40,20,60,.18))}
+.pose.wu img{max-height:100%}
+.pose.card::before{display:none}
+.pose.card img{border-radius:28px;max-height:100%;box-shadow:0 10px 18px rgba(40,20,60,.2)}
+.ptitle{font-weight:800;font-size:27px;line-height:1.15;text-align:center}
+.ptitle small{display:block;font-size:16px;color:var(--muted);font-weight:700;margin-top:2px}
+.dks{display:flex;flex-direction:column;gap:10px;width:min(100%,460px)}
+.dk{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border-radius:22px;padding:6px 10px 6px 14px;box-shadow:0 5px 0 rgba(43,33,64,.12);border:3px solid transparent;transition:border-color .2s,background .2s,transform .2s;--c:#ff5d73}
+.dk .tx{flex:1;font:400 clamp(20px,5.6vw,26px)/1.85 "Amiri Quran",serif;color:#1f1838}
+.dk .lis{width:44px;height:44px;border-radius:50%;background:var(--grape);display:grid;place-items:center;flex:none;box-shadow:0 4px 0 #6a3fd6}
+.dk .lis svg{width:20px;height:20px}
+.dk .x3{flex:none;background:var(--gold);color:#5a3b00;border-radius:999px;font-weight:800;font-size:16px;padding:3px 10px 1px}
+.dk.on{border-color:var(--gold);background:#fffbe9;transform:scale(1.02)}
+.dk.done{border-color:#bfeee6}
+.dk.ok{border-color:var(--teal);background:#e3fbf6}
+.dk.bad{opacity:.4;animation:shake .4s}
+.dk.pick{animation:popin .35s cubic-bezier(.2,1.6,.4,1) backwards}
+.dk.pick:nth-child(2){animation-delay:.08s}.dk.pick:nth-child(3){animation-delay:.16s}
+.drops{display:flex;gap:14px;justify-content:center}
+.drop{width:62px;height:62px;border-radius:50%;background:#e4f1ff;display:grid;place-items:center;box-shadow:0 5px 0 rgba(43,33,64,.12);transition:transform .2s,background .2s}
+.drop svg{width:32px;height:32px}
+.drop svg path{fill:#7fbff5;transition:fill .2s}
+.drop.got{background:#3a9cf5;transform:scale(1.12)}
+.drop.got svg path{fill:#fff}
+.rakat{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:800;font-size:20px;color:var(--ink)}
+.rakat i{width:24px;height:34px;border-radius:5px;background:#8b1f2b;box-shadow:inset 0 0 0 3px #d8b25a,0 3px 0 rgba(43,33,64,.18)}
+.rakat b{font-size:30px;line-height:1;margin-inline-start:6px}
+.fives{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(100%,520px)}
+.fives div{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;font-size:15px}
+.fives img{width:100%;border-radius:14px;box-shadow:0 4px 8px rgba(40,20,60,.18)}
+.fives div.on img{outline:4px solid var(--gold)}
+.popts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;width:100%}
+.popt{position:relative;width:min(28vw,150px);height:min(40vw,190px);border-radius:24px;background:radial-gradient(circle at 35% 30%,#fff,#f1eef8);box-shadow:0 7px 0 rgba(43,33,64,.15);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:8px 6px 6px;animation:popin .35s cubic-bezier(.2,1.6,.4,1) backwards;border:3px solid transparent}
+.popt:nth-child(2){animation-delay:.08s}.popt:nth-child(3){animation-delay:.16s}
+.popt img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.popt small{font-weight:800;font-size:14px;line-height:1.2;color:var(--ink)}
+.popt.card img{border-radius:16px}
+.popt.num{justify-content:center;gap:10px}
+.popt.num b{font-size:60px;line-height:1;font-weight:800;padding-top:6px}
+.popt.num .rakat i{width:14px;height:20px;border-radius:3px;box-shadow:inset 0 0 0 2px #d8b25a}
+.popt.ok{border-color:var(--teal);background:#e3fbf6;transform:scale(1.06)}
+.popt.bad{opacity:.35;animation:shake .4s}
+.popt:active,.dk:active,.drop:active{transform:translateY(3px)}
+.chain{display:flex;gap:4px;justify-content:center;align-items:flex-end;min-height:58px;flex-wrap:wrap}
+.chain img{height:54px;animation:popin .35s cubic-bezier(.2,1.6,.4,1)}
+.chain i{width:34px;height:54px;border-radius:10px;border:3px dashed rgba(43,33,64,.18)}
+.rk{font-weight:800;font-size:17px;color:var(--coral2);text-align:center}
+.slot.pp.has{background:radial-gradient(circle at 35% 30%,#fff,#fff3e4)}
+.slot.pp.has img{position:absolute;left:15%;top:15%;width:70%;height:70%;object-fit:contain}
+.pgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.pg{border-radius:12px;padding:6px 2px 4px;text-align:center;font-weight:800;font-size:12px;background:#eef0f4;color:#9aa0b3;line-height:1.2}
+.pg.d{background:#ffd9b0;color:#7a3b00}
+.pg.n{background:#fff;box-shadow:inset 0 0 0 3px #f0645a;color:#c4523f}
 /* wide, short screens (the car screen, a phone or tablet held sideways): use the whole width,
    cards side by side, and in a lesson or a surah Younis and the buttons on one side, the content on the other */
 @media (orientation:landscape) and (max-height:640px) and (min-width:700px){
@@ -262,9 +331,24 @@ svg{display:block}
   .mic img{width:min(140px,30vh);height:min(140px,30vh)}
   .opt{width:min(124px,26vh)}
   .sticker{width:min(210px,44vh);height:min(210px,44vh)}
-  .sticker img{width:70%;height:70%}
+  .sticker img{width:min(147px,31vh);height:min(147px,31vh)}
+  .sticker.pp img:not(.party){width:min(164px,34vh);height:min(172px,36vh)}
   .bigstar{width:min(190px,40vh);height:min(190px,40vh)}
   .fin h3{font-size:28px}
+  #goP{grid-column:1/-1}
+  .pose{height:min(250px,44vh);width:min(360px,66vh)}
+  .pose.card{height:min(230px,40vh)}
+  .popt{height:min(190px,40vh);width:min(150px,30vh)}
+  .dk .tx{font-size:min(26px,5.4vh)}
+  .dks{gap:8px}
+  .chain img{height:min(54px,10vh)}
+}
+/* tall screens (an iPad held upright): bigger pictures in the prayer lessons and games */
+@media (min-height:900px) and (min-width:500px){
+  .pose{width:min(84vw,440px);height:330px}
+  .pose.card{height:290px}
+  .ptitle{font-size:31px}.ptitle small{font-size:18px}
+  .popt{width:158px;height:212px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -291,10 +375,16 @@ svg{display:block}
       <div class="prog"><i id="qBar"></i></div><div class="pn" id="qProg"></div>
       <div class="art"><img class="pic" src="img/moon.png" alt="" style="width:84px;left:46%;top:0"><img src="img/d-gstar.png" alt="" style="width:40px;left:14%;top:8%"><img src="img/d-gstar.png" alt="" style="width:28px;left:34%;top:40%"><img class="pic" src="img/rocket.png" alt="" style="width:80px;left:4%;bottom:0"><img src="img/d-sparkles.png" alt="" style="width:40px;left:62%;bottom:10%"></div>
     </button>
+    <button class="wcard dawn" id="goP">
+      <b>رحلة الصلاة</b><small>نتوضأ ونصلّي مع يونس خطوة بخطوة</small>
+      <div class="prog"><i id="pBar"></i></div><div class="pn" id="pProg"></div>
+      <div class="art"><img class="pic" src="img/mosque.webp" alt="" style="width:118px;left:28%;top:-2%"><img class="pic" src="img/p-takbir.webp" alt="" style="width:64px;left:0;bottom:0"><img src="img/d-sparkles.png" alt="" style="width:34px;left:78%;top:6%"></div>
+    </button>
     <div class="soon"><img class="pic" src="img/d-teddy.png" alt=""><span>قريباً: شاهد حلقات يونس داخل التطبيق</span></div>
   </main>
   <main class="view" id="lview" hidden><div class="map" id="lmap"><svg id="lsvg" aria-hidden="true"></svg><div id="lst"></div></div></main>
   <main class="view" id="qview" hidden><div class="map" id="qmap"><svg id="qsvg" aria-hidden="true"></svg><div id="qst"></div></div></main>
+  <main class="view" id="pview" hidden><div class="map" id="pmap"><svg id="psvg" aria-hidden="true"></svg><div id="pst"></div></div></main>
 
   <section class="screen" id="stage" hidden>
     <div class="bar"><button class="ib" id="closeSt" aria-label="رجوع إلى الخريطة"></button><div class="dots" id="dots"></div><span class="pill"><img src="img/star.png" alt=""><b id="stStars">0</b></span></div>
@@ -328,7 +418,7 @@ svg{display:block}
 
   <section class="screen" id="album" hidden>
     <div class="bar"><button class="ib" id="closeAl" aria-label="رجوع"></button><h2>الألبوم</h2></div>
-    <div class="tabs"><button id="tabL" class="on">ملصقات الحروف</button><button id="tabQ">نجوم السور</button></div>
+    <div class="tabs"><button id="tabL" class="on">ملصقات الحروف</button><button id="tabQ">نجوم السور</button><button id="tabP">الصلاة</button></div>
     <div class="count" id="alCount"></div>
     <div class="scroll"><div class="agrid" id="agrid"></div></div>
   </section>
@@ -342,6 +432,7 @@ svg{display:block}
 
 <script src="data/quran.js"></script>
 <script src="voice/voice.js"></script>
+<script src="voice-m/voice.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -413,7 +504,7 @@ const hl = (w, c) => { const f = w[0], nj = 'اأإآدذرزوؤ'.includes(f), 
 const verseText = (s, i) => { let t = s.v[i]; if (i === 0 && s.n !== 1 && t.startsWith(BASM + ' ')) t = t.slice(BASM.length + 1); return t; };
 
 /* ---------- saved progress (this device only) ---------- */
-let S = { done: {}, q: {}, name: '', girl: false, voice: true, allL: false, allQ: false, reciter: RECITERS[0][0], gap: 1 };
+let S = { done: {}, q: {}, p: {}, name: '', girl: false, voice: true, vg: 'f', allL: false, allQ: false, allP: false, reciter: RECITERS[0][0], gap: 1 };
 try { const old = JSON.parse(localStorage.getItem('huroof.v1') || 'null'); if (old) { S.done = old.done || {}; S.name = old.name || ''; } } catch (e) {}
 try { const v = JSON.parse(localStorage.getItem('younis.v2') || 'null'); if (v) S = Object.assign(S, v); } catch (e) {}
 const save = () => { try { localStorage.setItem('younis.v2', JSON.stringify(S)); } catch (e) {} };
@@ -426,7 +517,7 @@ const qRec = n => S.q[n] || (S.q[n] = { mem: false, stars: 0, reps: 0 });
 const qDone = k => !!(S.q[Q[k].n] && S.q[Q[k].n].mem);
 const qFirst = () => { for (let k = 0; k < Q.length; k++) if (!qDone(k)) return k; return Q.length - 1; };
 const qOpen = k => S.allQ || qDone(k) || k <= qFirst();
-const totalStars = () => Object.values(S.done).reduce((a, b) => a + b, 0) + Object.values(S.q).reduce((a, b) => a + (b.stars || 0), 0);
+const totalStars = () => Object.values(S.done).reduce((a, b) => a + b, 0) + Object.values(S.q).reduce((a, b) => a + (b.stars || 0), 0) + Object.values(S.p || {}).reduce((a, b) => a + b, 0);
 const G = () => S.girl
   ? { p: 'g', good: ['أَحْسَنْتِ!', 'رَائِعَة!', 'مُمْتَازَة!', 'يَا لَكِ مِنْ بَطَلَة!'], say: 'قُولِي مَعِي', turn: 'دَوْرُكِ!', again: 'حَاوِلِي مَرَّةً أُخْرَى', hero: 'بَطَلَة', bravo: 'أَحْسَنْتِ', got: 'حَصَلْتِ', tap: 'اِضْغَطِي عَلَى الحَرْفِ لِتَسْمَعِيه', rep: 'اِسْمَعِي ثُمَّ رَدِّدِي', comp: 'أَكْمِلِي الآيَة', listen: 'اِسْتَمِعِي',
       review: 'اِسْتَمِعِي وَرَاجِعِي حِفْظَكِ', press: 'اِضْغَطِي زِرَّ التَّشْغِيل', compx: 'الشَّيْخُ يَقْرَأُ آيَةً، وَأَنْتِ تُكْمِلِينَ الَّتِي بَعْدَهَا', stop: 'تَوَقَّفْنَا. اِضْغَطِي لِلْمُتَابَعَة', memq: 'هَلْ حَفِظْتِ السُّورَة؟ اِضْغَطِي حَفِظْتُهَا', nextv: 'اِسْتَمِعِي، ثُمَّ اخْتَارِي الآيَةَ الَّتِي بَعْدَهَا', star: 'أَحْسَنْتِ! أَضَاءَتْ نَجْمَةُ السُّورَة' }
@@ -439,7 +530,9 @@ const VO = window.VOICE || {}, VK = {};
 for (const k in VO) VK[VO[k]] = k;
 const VA = new Audio(); VA.preload = 'auto';
 let vEnd = null, vSeq = 0;
-const vurl = k => `voice/${k}.mp3`;
+/* the guide's voice: the parents choose a woman's voice (voice/, Younis's own) or a man's voice (voice-m/); a line the man's voice lacks plays in the first */
+const VM = window.VOICE_M || {};
+const vurl = k => (S.vg === 'm' && VM[k] ? 'voice-m/' : 'voice/') + k + '.mp3';
 const clipKeys = (text, keys) => keys ? (keys.every(k => VO[k]) ? keys : null) : (VK[text] ? [VK[text]] : null);
 function stopClip() { const f = vEnd; vEnd = null; try { VA.pause(); } catch (e) {} if (f) f(true); }
 function playClip(k) {
@@ -522,15 +615,16 @@ const boing = el => { el.classList.remove('boing'); void el.offsetWidth; el.clas
 let view = 'home';
 function setView(v) {
   view = v;
-  ['home', 'lview', 'qview'].forEach(id => $(id).hidden = id !== v);
+  ['home', 'lview', 'qview', 'pview'].forEach(id => $(id).hidden = id !== v);
   const top = $('top'); top.classList.toggle('night', v === 'qview');
   const hero = S.name || (S.girl ? 'بطلة' : 'بطل');
   $('brand').innerHTML = v === 'home'
     ? `<span class="face"><img src="img/boy.png" alt=""></span><div><b>أهلاً يا ${esc(hero)}</b><small>يونس معك في كل رحلة</small></div>`
-    : `<button class="ib" id="homeBtn" aria-label="الرئيسية">${ICON.back}</button><div><b>${v === 'lview' ? 'رحلة الحروف' : 'سماء السور'}</b><small>${v === 'lview' ? `${Object.keys(S.done).length} من 28 حرفاً` : `${Q.filter((_, k) => qDone(k)).length} من ${Q.length} سورة`}</small></div>`;
+    : `<button class="ib" id="homeBtn" aria-label="الرئيسية">${ICON.back}</button><div><b>${v === 'lview' ? 'رحلة الحروف' : v === 'pview' ? 'رحلة الصلاة' : 'سماء السور'}</b><small>${v === 'lview' ? `${Object.keys(S.done).length} من 28 حرفاً` : v === 'pview' ? `${pCount()} من ${PS.length} محطات` : `${Q.filter((_, k) => qDone(k)).length} من ${Q.length} سورة`}</small></div>`;
   if (v !== 'home') $('homeBtn').onclick = () => { SFX.pop(); setView('home'); };
   if (v === 'lview') { drawL(); requestAnimationFrame(() => scrollTo('lview', P.l[lFirst()])); }
   if (v === 'qview') { drawQ(); requestAnimationFrame(() => scrollTo('qview', P.q[qFirst()])); }
+  if (v === 'pview') { drawP(); requestAnimationFrame(() => scrollTo('pview', P.p[pFirst()])); }
   if (v === 'home') homeStats();
   $('starN').textContent = totalStars();
 }
@@ -539,14 +633,16 @@ function homeStats() {
   const ln = Object.keys(S.done).length, qn = Q.filter((_, k) => qDone(k)).length;
   $('lBar').style.width = (ln / L.length * 100) + '%'; $('lProg').textContent = `${ln} من ${L.length} حرفاً`;
   $('qBar').style.width = (qn / Q.length * 100) + '%'; $('qProg').textContent = `${qn} من ${Q.length} سورة`;
+  const pn = pCount(); $('pBar').style.width = (pn / PS.length * 100) + '%'; $('pProg').textContent = `${pn} من ${PS.length} محطات`;
 }
 $('goL').onclick = () => { SFX.pop(); setView('lview'); say('هَيَّا إِلَى رِحْلَةِ الحُرُوف!', false); };
 $('goQ').onclick = () => { SFX.pop(); setView('qview'); say('هَيَّا إِلَى سَمَاءِ السُّوَر!', false); };
+$('goP').onclick = () => { SFX.pop(); setView('pview'); say(VO.pq_go || 'هَيَّا إِلَى رِحْلَةِ الصَّلَاة!', false, ['pq_go']); };
 $('top').addEventListener('click', e => { if (view === 'home' && e.target.closest('.face')) { SFX.pop(); boing(e.target.closest('.face')); say('مَرْحَبًا! أَنَا يُونُس. مَاذَا نَتَعَلَّمُ اليَوْم؟', false); } });
 function show(id) { ['stage', 'surah', 'quiz', 'album', 'parents'].forEach(s => $(s).hidden = s !== id); }
 
 /* ---------- maps ---------- */
-const P = { l: [], q: [] };
+const P = { l: [], q: [], p: [] };
 let seed = 1;
 const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const im = (k, x, y, w, extra) => `<image href="img/${k}.png" x="${(x - w / 2).toFixed(0)}" y="${(y - w / 2).toFixed(0)}" width="${w}" height="${w}"${extra || ''}/>`;
@@ -611,7 +707,7 @@ $('lst').addEventListener('click', e => { const b = e.target.closest('.st'); if 
 $('qst').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; const k = +b.dataset.k;
   if (!qOpen(k)) { SFX.no(); b.classList.remove('shk'); void b.offsetWidth; b.classList.add('shk'); return; } SFX.pop(); openSurah(k); });
 let lastW = 0;
-new ResizeObserver(() => { const w = app.clientWidth; if (w && w !== lastW) { lastW = w; if (view === 'lview') drawL(); if (view === 'qview') drawQ(); } }).observe(app);
+new ResizeObserver(() => { const w = app.clientWidth; if (w && w !== lastW) { lastW = w; if (view === 'lview') drawL(); if (view === 'qview') drawQ(); if (view === 'pview') drawP(); } }).observe(app);
 function backToMap() { flow++; qflow++; stopAudio(); hush(); show(''); setView(view); }
 $('closeSt').onclick = backToMap; $('closeSu').onclick = backToMap;
 $('closeAl').onclick = () => { show(''); setView(view); };
@@ -865,13 +961,291 @@ async function runQuiz(t) {
   }
 }
 
+/* ---------- the prayer journey: wudu, the prayer step by step, the five prayers, games ----------
+   Content: steps and words of wudu and prayer from Shaykh Ibn Baz's fatwas on the Prophet's prayer (binbaz.org.sa 4022, 10166);
+   tashahhud Bukhari 1202, salat Ibrahimiyya Bukhari 3370, the words after wudu Muslim 234.
+   Younis says every line in his recorded voice (voice/<key>.mp3, sentences in voice.js); Al-Fatiha and the short surahs
+   are recited by the chosen reciter, never by Younis. */
+const vtx = k => VO[k] || '';
+const yv = k => say(vtx(k), true, [k]);
+const yk = k => say(vtx(k), false, [k]);
+const PIC = (k, cls) => `<img${cls ? ` class="${cls}"` : ''} src="img/${k}.webp" alt="">`;
+const DROP = '<svg viewBox="0 0 24 24"><path d="M12 2.5C12 2.5 5 10.2 5 14.8a7 7 0 0 0 14 0C19 10.2 12 2.5 12 2.5z"/></svg>';
+const PS = [
+  { t: 'الوضوء', img: 'w-hands', kind: 'wudu' },
+  { t: 'رتّب الوضوء', img: 'w-face', kind: 'wgame' },
+  { t: 'القيام', img: 'p-takbir', kind: 'lesson', L: 'qiyam' },
+  { t: 'الركوع', img: 'p-ruku', kind: 'lesson', L: 'ruku' },
+  { t: 'السجود', img: 'p-sujud', kind: 'lesson', L: 'sujud' },
+  { t: 'التشهد والسلام', img: 'p-tash', kind: 'lesson', L: 'tash' },
+  { t: 'صلِّ مع يونس', img: 'p-qiyam', kind: 'full' },
+  { t: 'مسابقة الصلاة', img: 'p-salamr', kind: 'pgame' },
+  { t: 'الصلوات الخمس', img: 'mosque', kind: 'five' },
+  { t: 'مسابقة الصلوات', img: 't-maghrib', kind: 'fgame' }
+];
+const FATIHA = [1, 2, 3, 4, 5, 6, 7].map(a => [1, a]);
+const IKHLAS = [[1, 1], [112, 1], [112, 2], [112, 3], [112, 4]];
+const KAWTHAR = [[1, 1], [108, 1], [108, 2], [108, 3]];
+const WU = [
+  { p: 'w-ready', t: 'النية والتسمية', d: [], say: 'بِسْمِ اللّٰه', a: [['v', 'pw_1']] },
+  { p: 'w-hands', t: 'غسل الكفّين', n: 3, a: [['v', 'pw_2']] },
+  { p: 'w-mouth', t: 'المضمضة', n: 3, a: [['v', 'pw_3']] },
+  { p: 'w-nose', t: 'الاستنشاق', n: 3, a: [['v', 'pw_4']] },
+  { p: 'w-face', t: 'غسل الوجه', n: 3, a: [['v', 'pw_5']] },
+  { p: 'w-arms', t: 'غسل اليدين إلى المرفقين', s: 'اليمنى ثم اليسرى', n: 3, a: [['v', 'pw_6']] },
+  { p: 'w-head', t: 'مسح الرأس', n: 1, a: [['v', 'pw_7']] },
+  { p: 'w-ears', t: 'مسح الأذنين', n: 1, a: [['v', 'pw_8']] },
+  { p: 'w-feet', t: 'غسل الرجلين إلى الكعبين', s: 'اليمنى ثم اليسرى', n: 3, a: [['v', 'pw_9']] },
+  { p: 'w-ready', t: 'بعد الوضوء نقول', d: ['kw_1', 'kw_2'], a: [['v', 'pw_10'], ['r', ['kw_1', 'kw_2']], ['v', 'pw_done']] }
+];
+const LES = {
+  qiyam: [
+    { p: 'p-stand', t: 'نقف نحو القبلة', s: 'وننوي الصلاة في قلوبنا', a: [['v', 'pp_intro'], ['v', 'pp_1']] },
+    { p: 'p-takbir', t: 'تكبيرة الإحرام', d: ['k_akbar'], a: [['v', 'pp_2'], ['k', 'k_akbar']] },
+    { p: 'p-qiyam', t: 'اليد اليمنى على اليسرى', s: 'وننظر إلى مكان السجود', a: [['v', 'pp_3']] },
+    { p: 'p-qiyam', t: 'الاستعاذة', d: ['k_audhu'], a: [['v', 'pp_4'], ['k', 'k_audhu']] },
+    { p: 'p-qiyam', t: 'سورة الفاتحة', q: true, d: ['k_amin'], a: [['v', 'pp_5'], ['q', FATIHA], ['k', 'k_amin']] },
+    { p: 'p-qiyam', t: 'سورة قصيرة', s: 'مثل سورة الإخلاص', q: true, a: [['v', 'pp_6'], ['q', IKHLAS]] }
+  ],
+  ruku: [
+    { p: 'p-ruku', t: 'الركوع', s: 'الظهر مستقيم واليدان على الركبتين', d: ['k_ruku'], x3: 1, a: [['v', 'pp_7'], ['v', 'pp_x3'], ['k', 'k_ruku', 3]] },
+    { p: 'p-takbir', t: 'الرفع من الركوع', d: ['k_sami'], a: [['v', 'pp_8'], ['k', 'k_sami']] },
+    { p: 'p-qiyam', t: 'ونحن واقفون', d: ['k_rabbana'], a: [['v', 'pp_9'], ['k', 'k_rabbana']] }
+  ],
+  sujud: [
+    { p: 'p-sujud', t: 'السجود', s: 'الجبهة والأنف واليدان والركبتان وأصابع القدمين', d: ['k_sujud'], x3: 1, a: [['v', 'pp_10'], ['v', 'pp_x3'], ['k', 'k_sujud', 3]] },
+    { p: 'p-sit', t: 'الجلسة بين السجدتين', d: ['k_ighfir'], a: [['v', 'pp_11'], ['k', 'k_ighfir']] },
+    { p: 'p-sujud', t: 'السجدة الثانية', d: ['k_sujud'], x3: 1, a: [['v', 'pp_12'], ['v', 'pp_x3'], ['k', 'k_sujud', 3]] },
+    { p: 'p-stand', t: 'الركعة الثانية', s: 'نصلّيها مثل الأولى', a: [['v', 'pp_13']] }
+  ],
+  tash: [
+    { p: 'p-tash', t: 'التشهد', s: 'نجلس ونشير بالسبّابة', d: ['k_t1', 'k_t2', 'k_t3', 'k_t4'], a: [['v', 'pp_14'], ['v', 'pp_rep'], ['r', ['k_t1', 'k_t2', 'k_t3', 'k_t4']]] },
+    { p: 'p-tash', t: 'الصلاة على النبي ﷺ', d: ['k_i1', 'k_i2', 'k_i3', 'k_i4'], a: [['v', 'pp_15'], ['r', ['k_i1', 'k_i2', 'k_i3', 'k_i4']]] },
+    { p: 'p-salamr', t: 'السلام عن اليمين', d: ['k_salam'], a: [['v', 'pp_16'], ['k', 'k_salam']] },
+    { p: 'p-salaml', t: 'السلام عن اليسار', d: ['k_salam'], a: [['v', 'pp_17'], ['k', 'k_salam'], ['v', 'pp_done']] }
+  ]
+};
+const FP = [['t-fajr', 'الفجر', 2, 'pf_1', 's_fajr'], ['t-dhuhr', 'الظهر', 4, 'pf_2', 's_dhuhr'], ['t-asr', 'العصر', 4, 'pf_3', 's_asr'], ['t-maghrib', 'المغرب', 3, 'pf_4', 's_maghrib'], ['t-isha', 'العشاء', 4, 'pf_5', 's_isha']];
+const RK = n => n === 2 ? 'ركعتان' : n + ' ركعات';
+const rakat = n => `<div class="rakat">${'<i></i>'.repeat(n)}<b>${n}</b>${RK(n).replace(/^\d+ /, '')}</div>`;
+function fullPrayer() {
+  const rak = (n, short, name) => [
+    n === 1 ? { p: 'p-stand', t: 'نقف نحو القبلة', rk: 'الركعة الأولى', a: [['v', 'pp_1']] } : { p: 'p-stand', t: 'نقوم للركعة الثانية', rk: 'الركعة الثانية', d: ['k_akbar'], a: [['k', 'k_akbar']] },
+    ...(n === 1 ? [{ p: 'p-takbir', t: 'تكبيرة الإحرام', d: ['k_akbar'], a: [['k', 'k_akbar']] }, { p: 'p-qiyam', t: 'الاستعاذة', d: ['k_audhu'], a: [['k', 'k_audhu']] }] : []),
+    { p: 'p-qiyam', t: 'سورة الفاتحة', q: true, d: ['k_amin'], a: [['q', FATIHA], ['k', 'k_amin']] },
+    { p: 'p-qiyam', t: name, q: true, a: [['q', short]] },
+    { p: 'p-ruku', t: 'الركوع', d: ['k_ruku'], x3: 1, a: [['k', 'k_akbar'], ['k', 'k_ruku', 3]] },
+    { p: 'p-takbir', t: 'الرفع من الركوع', d: ['k_sami', 'k_rabbana'], a: [['k', 'k_sami'], ['k', 'k_rabbana']] },
+    { p: 'p-sujud', t: 'السجود', d: ['k_sujud'], x3: 1, a: [['k', 'k_akbar'], ['k', 'k_sujud', 3]] },
+    { p: 'p-sit', t: 'الجلسة بين السجدتين', d: ['k_ighfir'], a: [['k', 'k_akbar'], ['k', 'k_ighfir']] },
+    { p: 'p-sujud', t: 'السجدة الثانية', d: ['k_sujud'], x3: 1, a: [['k', 'k_akbar'], ['k', 'k_sujud', 3]] }
+  ];
+  return [...rak(1, IKHLAS, 'سورة الإخلاص'), ...rak(2, KAWTHAR, 'سورة الكوثر'),
+    { p: 'p-tash', t: 'التشهد', d: ['k_t1', 'k_t2', 'k_t3', 'k_t4'], a: [['k', 'k_akbar'], ['k', 'k_t1'], ['k', 'k_t2'], ['k', 'k_t3'], ['k', 'k_t4']] },
+    { p: 'p-tash', t: 'الصلاة على النبي ﷺ', d: ['k_i1', 'k_i2', 'k_i3', 'k_i4'], a: [['k', 'k_i1'], ['k', 'k_i2'], ['k', 'k_i3'], ['k', 'k_i4']] },
+    { p: 'p-salamr', t: 'السلام عن اليمين', d: ['k_salam'], a: [['k', 'k_salam']] },
+    { p: 'p-salaml', t: 'السلام عن اليسار', d: ['k_salam'], a: [['k', 'k_salam'], ['v', 'pp_done']] }];
+}
+const pDone = i => S.p[i] != null;
+const pFirst = () => { for (let i = 0; i < PS.length; i++) if (!pDone(i)) return i; return PS.length - 1; };
+const pOpen = i => S.allP || pDone(i) || i <= pFirst();
+const pCount = () => Object.keys(S.p).length;
+const QS = n => Q.find(s => s.n === n);
+const ayahText = (s, a) => { const su = QS(s); return su ? verseText(su, a - 1) : ''; };
+
+function drawP() {
+  const W = W0(), gap = 150, top = 240, n = PS.length, H = top + gap * (n - 1) + 300, el = $('pmap'), svg = $('psvg');
+  el.style.height = H + 'px'; P.p = layout(n, gap, top, W); seed = 47;
+  const imw = (k, x, y, w, extra) => `<image href="img/${k}.webp" x="${(x - w / 2).toFixed(0)}" y="${(y - w / 2).toFixed(0)}" width="${w}" height="${w}"${extra || ''}/>`;
+  let g = `<defs><linearGradient id="psk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#28327c"/><stop offset=".07" stop-color="#e98fa5"/><stop offset=".14" stop-color="#ffcf9e"/><stop offset=".22" stop-color="#9fd8ff"/><stop offset=".42" stop-color="#62bcfa"/><stop offset=".55" stop-color="#ffd88a"/><stop offset=".64" stop-color="#ffae66"/><stop offset=".72" stop-color="#f0706a"/><stop offset=".8" stop-color="#7c3f8e"/><stop offset=".88" stop-color="#262d70"/><stop offset="1" stop-color="#101845"/></linearGradient><radialGradient id="pgl"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+  g += `<rect width="${W}" height="${H}" fill="url(#psk)"/>`;
+  for (let k = 0; k < 40; k++) { const x = rnd() * W, y = rnd() * H * .06; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.6 + rnd() * 1.4).toFixed(1)}" fill="#fff" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`; }
+  for (let k = 0; k < 70; k++) { const x = rnd() * W, y = H * (.84 + rnd() * .16), r = .6 + rnd() * 1.8; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(.35 + rnd() * .6).toFixed(2)}"${k % 6 === 0 ? ` class="twk" style="animation-delay:${(rnd() * 2.6).toFixed(1)}s"` : ''}/>`; }
+  for (let k = 0; k < 9; k++) { const x = rnd() * W, y = H * (.12 + rnd() * .66); g += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(70 + rnd() * 90).toFixed(0)}" ry="${(30 + rnd() * 40).toFixed(0)}" fill="url(#pgl)"/>`; }
+  g += im('moon', W * .84, 70, 70, ' opacity=".85"') + im('d-sunface', W * .16, H * .27, 84) + im('cloud', W * .7, H * .3, 96) + im('cloud', W * .2, H * .44, 74, ' opacity=".9"');
+  g += im('sun', W * .82, H * .58, 74) + im('cloud', W * .3, H * .6, 70, ' opacity=".7"') + im('sun', W * .18, H * .735, 60, ' opacity=".9"') + im('moon', W * .8, H * .9, 84);
+  const sideCards = [[.11, 't-fajr'], [.33, 't-dhuhr'], [.56, 't-asr'], [.72, 't-maghrib'], [.88, 't-isha']];
+  sideCards.forEach(([f, k], i) => { const x = i % 2 ? W - 46 : 46; g += imw(k, x, H * f, 64, ' opacity=".95"'); });
+  const d = road([[P.p[0][0], top - 140], ...P.p, [W / 2, H - 110]]);
+  g += `<path d="${d}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="72" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,240,210,.28)" stroke-width="38" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffe08a" stroke-width="5" stroke-dasharray="2 18" stroke-linecap="round" opacity=".9"/>`;
+  g += im('d-home', P.p[0][0] + 74, top - 150, 104);
+  g += imw('mosque', W / 2, H - 120, 170) + im('d-sparkles', W / 2 + 84, H - 190, 56);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+  const f = pFirst(), all = pCount() === PS.length;
+  $('pst').innerHTML = PS.map((s, i) => { const done = pDone(i), open = pOpen(i), now = i === f && !done, c = open ? col(i + 1) : '#c9cbe0';
+    return `<button class="st p${open ? '' : ' lock'}${now ? ' now' : ''}" style="--c:${c};--cd:${dark(c)};left:${P.p[i][0] - 49}px;top:${P.p[i][1] - 49}px" data-i="${i}" aria-label="${s.t}">${PIC(s.img)}${done ? IMG('star', 'badge') : ''}${open ? '' : IMG('d-lock', 'lk')}<span class="lbl">${s.t}</span></button>`; }).join('') +
+    (all ? '' : `<div class="pin" style="left:${P.p[f][0] + (P.p[f][0] > W / 2 ? -128 : 56)}px;top:${P.p[f][1] - 80}px">${IMG('boy', 'pic', 'width:76px;height:76px;top:0')}</div>`);
+}
+$('pst').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; const i = +b.dataset.i;
+  if (!pOpen(i)) { SFX.no(); b.classList.remove('shk'); void b.offsetWidth; b.classList.add('shk'); return; } SFX.pop(); openPStation(i); });
+
+/* one station */
+let pcur = 0, pSteps = [], pk = 0, pPaused = false;
+const pdots = (n, k) => { $('dots').innerHTML = Array.from({ length: n }, (_, j) => `<i class="${j < k ? 'done' : j === k ? 'on' : ''}"></i>`).join(''); };
+function openPStation(i) {
+  pcur = i; pk = 0; pPaused = false; stStars = 0; $('stStars').textContent = 0; bubbleEl = $('bubble');
+  const s = PS[i];
+  pSteps = s.kind === 'wudu' ? WU : s.kind === 'lesson' ? LES[s.L] : s.kind === 'full' ? fullPrayer() : s.kind === 'five' ? fiveSteps() : null;
+  show('stage');
+  if (pSteps) pRender(); else pGame(++flow);
+}
+const dkHtml = (k, x3) => `<button class="dk" data-k="${k}"><span class="tx">${vtx(k)}</span>${x3 ? '<span class="x3">×3</span>' : ''}<span class="lis">${ICON.play}</span></button>`;
+function pRender() {
+  const t = ++flow, s = pSteps[pk], full = PS[pcur].kind === 'full';
+  pdots(full ? 0 : pSteps.length, pk);
+  if (full) $('dots').innerHTML = `<div class="rk" style="flex:1">${s.rk || pSteps.slice(0, pk + 1).reverse().find(x => x.rk).rk}</div>`;
+  foot.innerHTML = '';
+  if (s.html) body.innerHTML = s.html();
+  else body.innerHTML = `<div class="pose${s.p.startsWith('w-') ? ' wu' : ''} pop">${PIC(s.p)}</div><div class="ptitle">${s.t}${s.s ? `<small>${s.s}</small>` : ''}</div>` +
+    (s.n ? `<div class="drops">${Array.from({ length: s.n }, (_, j) => `<button class="drop" data-j="${j}" aria-label="${j + 1}">${DROP}</button>`).join('')}</div>` : '') +
+    (s.say ? `<div class="dks"><div class="dk" style="justify-content:center"><span class="tx" style="text-align:center">${s.say}</span></div></div>` : '') +
+    (s.q ? `<div class="dks"><div class="dk" id="qv" style="min-height:64px"><span class="tx" id="qvt"></span></div>${(s.d || []).map(k => dkHtml(k, s.x3)).join('')}</div>` : (s.d && s.d.length ? `<div class="dks">${s.d.map(k => dkHtml(k, s.x3)).join('')}</div>` : ''));
+  let busy = true;
+  body.querySelectorAll('.dk[data-k]').forEach(b => b.onclick = () => { if (busy) return; SFX.pop(); lit(b.dataset.k); yk(b.dataset.k).then(() => lit(null)); });
+  body.querySelectorAll('.drop').forEach(b => b.onclick = () => { if (busy) return; b.classList.add('got'); boing(b); yk('n_' + (+b.dataset.j + 1)); });
+  (async () => {
+    const ok = await pActs(t, s);
+    busy = false;
+    if (!ok || !alive(t)) return;
+    if (full) { if (pk < pSteps.length - 1) { await wait(500); if (!alive(t)) return; pk++; pRender(); } else pFinish(t); return; }
+    foot.innerHTML = pk < pSteps.length - 1 ? `<button class="go pop" id="pNext"><span>التالي</span>${ICON.next}</button>` : `<button class="go gold pop" id="pNext"><span>أحسنت!</span>${IMG('star', '')}</button>`;
+    $('pNext').onclick = () => { SFX.pop(); if (pk < pSteps.length - 1) { pk++; pRender(); } else pFinish(++flow); };
+  })();
+  if (full) { foot.innerHTML = `<button class="go alt" id="pPause">${ICON.pause.replace('#fff', '#2b2140').replace('#fff', '#2b2140')}<span>إيقاف</span></button>`; $('pPause').onclick = pTogglePause; }
+}
+function pTogglePause() {
+  if (!pPaused) { pPaused = true; flow++; stopAudio(); hush(); foot.innerHTML = `<button class="go pop" id="pPause">${ICON.play}<span>متابعة</span></button>`; $('pPause').onclick = pTogglePause; }
+  else { pPaused = false; SFX.pop(); pRender(); }
+}
+function lit(k) { body.querySelectorAll('.dk[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k)); }
+async function pActs(t, s) {
+  for (const a of s.a) {
+    if (!alive(t)) return false;
+    if (a[0] === 'v') { await yv(a[1]); }
+    else if (a[0] === 'k') {
+      for (let r = 0; r < (a[2] || 1); r++) { if (!alive(t)) return false; lit(a[1]); bubbleEl.textContent = strip(vtx(a[1])); await yk(a[1]); await wait(250); }
+      lit(null); body.querySelector(`.dk[data-k="${a[1]}"]`)?.classList.add('done');
+    }
+    else if (a[0] === 'r') {
+      for (const k of a[1]) {
+        if (!alive(t)) return false;
+        const b = body.querySelector(`.dk[data-k="${k}"]`); lit(k); await yk(k); if (!alive(t)) return false;
+        lit(null); if (b) { b.classList.add('turn'); b.style.setProperty('--c', '#ff5d73'); }
+        bubbleEl.textContent = strip(G().turn); await wait(1400 + strip(vtx(k)).length * 110); if (!alive(t)) return false;
+        if (b) { b.classList.remove('turn'); b.classList.add('done'); addStar(b); } SFX.yes();
+      }
+    }
+    else if (a[0] === 'q') {
+      const box = $('qvt');
+      for (const [su, ay] of a[1]) {
+        if (!alive(t)) return false;
+        if (box) { box.textContent = ayahText(su, ay); $('qv').classList.add('on'); }
+        hush();
+        try { await playUrl(aurl(su, ay)); } catch (e) { if (box) box.textContent = 'التلاوة تحتاج اتصالاً بالإنترنت'; await wait(1800); break; }
+      }
+      $('qv')?.classList.remove('on');
+    }
+    if (s.n && a === s.a[s.a.length - 1]) {
+      if (!alive(t)) return false;
+      await yk('n_count');
+      const ds = [...body.querySelectorAll('.drop')];
+      for (let j = 0; j < ds.length; j++) { if (!alive(t)) return false; ds[j].classList.add('got'); boing(ds[j]); SFX.pop(); await yk('n_' + (j + 1)); await wait(250); }
+      addStar(ds[ds.length - 1]);
+    }
+    await wait(200);
+  }
+  return true;
+}
+function fiveSteps() {
+  const row = on => `<div class="fives">${FP.map((f, i) => `<div class="${i === on ? 'on' : ''}">${PIC(f[0])}<span>${f[1]}</span></div>`).join('')}</div>`;
+  return [
+    { html: () => `<div class="pose pop" style="height:min(46vw,200px)">${PIC('mosque')}</div><div class="ptitle">خمس صلوات في اليوم</div>${row(-1)}`, a: [['v', 'pf_intro']] },
+    ...FP.map((f, i) => ({ html: () => `<div class="pose card pop">${PIC(f[0])}</div><div class="ptitle">صلاة ${f[1]}</div>${rakat(f[2])}`, a: [['v', f[3]]] })),
+    { html: () => `<div class="ptitle">الفجر والظهر والعصر والمغرب والعشاء</div>${row(-1)}`, a: [['v', 'pf_sum']], seq: true },
+    { html: () => `<div class="pose pop">${PIC('p-tash')}</div><div class="ptitle">في الصلاة التي فيها 3 أو 4 ركعات<small>نجلس للتشهد بعد الركعة الثانية ثم نقوم ونكمل</small></div>`, a: [['v', 'pf_long']] }
+  ];
+}
+function pFinish(t) {
+  const s = PS[pcur], g = G(), nx = pcur + 1 < PS.length ? pcur + 1 : -1;
+  S.p[pcur] = Math.max(S.p[pcur] || 0, stStars || 1); save();
+  pdots(1, 1);
+  body.innerHTML = `<div class="fin"><div class="sticker pp" style="--c:${col(pcur + 1)}">${PIC(s.img)}<span class="tag">${pcur + 1}</span>${IMG('d-party', 'party a')}${IMG('d-party', 'party b')}</div><h3>${strip(g.bravo)} يا ${esc(S.name || strip(g.hero))}!</h3><p>${s.t}: ${stStars ? 'ملصق جديد في ألبومك، و' + stars(stStars) : 'ملصق جديد في ألبومك'}</p></div>`;
+  foot.innerHTML = (nx >= 0 ? `<button class="go" id="goNext"><span>المحطة التالية</span>${ICON.next}</button>` : '') + `<button class="go alt" id="goMap"><span>الخريطة</span></button>`;
+  if (nx >= 0) $('goNext').onclick = () => { SFX.pop(); openPStation(nx); };
+  $('goMap').onclick = backToMap;
+  SFX.win(); rain();
+  say(`${g.bravo} يَا ${S.name || g.hero}! ${g.got} عَلَى مُلْصَقٍ جَدِيد`, true, [`${g.p}_fin`]);
+}
+
+/* the three games */
+async function pGame(t) {
+  const kind = PS[pcur].kind, g = G();
+  let rounds;
+  if (kind === 'wgame') rounds = WU.slice(0, 9).map((w, i) => ({ q: i ? 'pq_next' : 'pq_first', ok: i, chain: true }));
+  else if (kind === 'pgame') {
+    const pics = shuffle([['pq_takbir', 'p-takbir', 'التكبير'], ['pq_ruku', 'p-ruku', 'الركوع'], ['pq_sujud', 'p-sujud', 'السجود'], ['pq_tash', 'p-tash', 'التشهد'], ['pq_salam', 'p-salamr', 'السلام']]);
+    const says = shuffle([['pq_sayopen', 'k_akbar'], ['pq_sayruku', 'k_ruku'], ['pq_saysujud', 'k_sujud'], ['pq_saysit', 'k_ighfir'], ['pq_sayrise', 'k_sami']]);
+    rounds = [0, 1, 2].flatMap(j => [{ q: pics[j][0], pic: pics[j], pool: pics }, { q: says[j][0], dk: says[j][1] }]);
+  } else {
+    const ns = shuffle([0, 1, 2, 3, 4]).slice(0, 3), ws = shuffle([['pq_w_dawn', 0], ['pq_w_noon', 1], ['pq_w_sunset', 3], ['pq_w_night', 4]]).slice(0, 3);
+    rounds = [0, 1, 2].flatMap(j => [{ q: 'pq_n_' + ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'][ns[j]], num: FP[ns[j]][2] }, { q: ws[j][0], card: ws[j][1] }]);
+  }
+  for (let r = 0; r < rounds.length; r++) {
+    if (!alive(t)) return;
+    pdots(rounds.length, r);
+    const R = rounds[r]; let opts, html;
+    if (R.chain) {
+      const left = WU.slice(0, 9).map((_, i) => i).filter(i => i !== R.ok);
+      opts = shuffle([R.ok, ...shuffle(left.filter(i => i > R.ok)).concat(shuffle(left.filter(i => i < R.ok))).slice(0, 2)]);
+      html = `<div class="chain">${WU.slice(0, R.ok).map(w => PIC(w.p)).join('')}<i></i></div><div class="popts">${opts.map(i => `<button class="popt" data-v="${i}">${PIC(WU[i].p)}<small>${WU[i].t}</small></button>`).join('')}</div>`;
+    } else if (R.pic) {
+      opts = shuffle([R.pic, ...R.pool.filter(x => x !== R.pic).slice(0, 2)]).map(x => x[1]);
+      html = `<div class="round">السؤال ${r + 1} من ${rounds.length}</div><div class="popts">${opts.map(k => `<button class="popt" data-v="${k}">${PIC(k)}</button>`).join('')}</div>`;
+      R.ok = R.pic[1];
+    } else if (R.dk) {
+      opts = shuffle([R.dk, ...shuffle(['k_akbar', 'k_ruku', 'k_sujud', 'k_ighfir', 'k_sami'].filter(k => k !== R.dk)).slice(0, 2)]);   /* never رَبَّنَا وَلَكَ الحَمْد beside سَمِعَ اللّٰه: both follow the bowing */
+      html = `<div class="round">السؤال ${r + 1} من ${rounds.length}</div><div class="dks">${opts.map(k => `<button class="dk pick" data-v="${k}"><span class="tx">${vtx(k)}</span><span class="lis" data-l="${k}">${ICON.play}</span></button>`).join('')}</div>`;
+      R.ok = R.dk;
+    } else if (R.num) {
+      opts = [2, 3, 4];
+      html = `<div class="round">السؤال ${r + 1} من ${rounds.length}</div><div class="popts">${opts.map(n => `<button class="popt num" data-v="${n}"><b>${n}</b>${'<span class="rakat">' + '<i></i>'.repeat(n) + '</span>'}</button>`).join('')}</div>`;
+      R.ok = R.num;
+    } else {
+      opts = shuffle([R.card, ...shuffle([0, 1, 2, 3, 4].filter(i => i !== R.card)).slice(0, 2)]);
+      html = `<div class="round">السؤال ${r + 1} من ${rounds.length}</div><div class="popts">${opts.map(i => `<button class="popt card" data-v="${i}">${PIC(FP[i][0])}<small>${FP[i][1]}</small></button>`).join('')}</div>`;
+      R.ok = R.card;
+    }
+    body.innerHTML = html; foot.innerHTML = '';
+    yv(R.q);
+    let first = true;
+    await new Promise(res => body.querySelectorAll('[data-v]').forEach(b => b.onclick = async e => {
+      const l = e.target.closest('[data-l]'); if (l) { e.stopPropagation(); SFX.pop(); yk(l.dataset.l); return; }
+      if (b.disabled) return;
+      if (String(b.dataset.v) === String(R.ok)) {
+        body.querySelectorAll('[data-v]').forEach(x => x.disabled = true); b.classList.add('ok'); SFX.yes();
+        if (first) addStar(b); else burst(b, 8);
+        if (R.chain) { const c = body.querySelector('.chain i'); if (c) c.outerHTML = PIC(WU[R.ok].p); }
+        if (R.dk) await yk(R.dk);
+        else if (R.num) await yk('r_' + R.num);
+        else if (R.card != null) await yk(FP[R.card][4]);
+        await say(pick(g.good)); res();
+      } else { first = false; b.disabled = true; b.classList.add('bad'); SFX.no(); say(g.again); }
+    }));
+    await wait(300);
+  }
+  if (alive(t)) pFinish(t);
+}
+
 /* ---------- album ---------- */
 let alTab = 'l';
 function album() {
-  $('tabL').classList.toggle('on', alTab === 'l'); $('tabQ').classList.toggle('on', alTab === 'q');
+  $('tabL').classList.toggle('on', alTab === 'l'); $('tabQ').classList.toggle('on', alTab === 'q'); $('tabP').classList.toggle('on', alTab === 'p');
   if (alTab === 'l') {
     $('alCount').textContent = `${Object.keys(S.done).length} من ${L.length} ملصقاً`;
     $('agrid').innerHTML = L.map((l, i) => lDone(i) ? `<div class="slot has" style="--c:${col(i)}">${IMG(l[3][0][2])}<span class="tag" style="--c:${col(i)}">${l[0]}</span></div>` : `<div class="slot no">${l[0]}</div>`).join('');
+  } else if (alTab === 'p') {
+    $('alCount').textContent = `${pCount()} من ${PS.length} ملصقات`;
+    $('agrid').innerHTML = PS.map((s, i) => pDone(i) ? `<div class="slot has pp" style="--c:${col(i + 1)}">${PIC(s.img)}<span class="tag" style="--c:${col(i + 1)}">${i + 1}</span></div>` : `<div class="slot no">${i + 1}</div>`).join('');
   } else {
     $('alCount').textContent = `${Q.filter((_, k) => qDone(k)).length} من ${Q.length} نجمة`;
     $('agrid').innerHTML = Q.map((s, k) => `<div class="slot sr ${qDone(k) ? 'has' : 'no'}">${s.name}</div>`).join('');
@@ -880,6 +1254,7 @@ function album() {
 $('albumBtn').onclick = () => { SFX.pop(); album(); show('album'); };
 $('tabL').onclick = () => { alTab = 'l'; album(); };
 $('tabQ').onclick = () => { alTab = 'q'; album(); };
+$('tabP').onclick = () => { alTab = 'p'; album(); };
 
 /* ---------- parents' corner (a sum a small child can't do) ---------- */
 $('parentBtn').onclick = () => { SFX.pop(); gate(); show('parents'); };
@@ -898,13 +1273,18 @@ function panel() {
       <div class="lgrid">${L.map((l, i) => `<div class="lg${lDone(i) ? ' d' : i === f ? ' n' : ''}" title="${strip(l[1])}">${l[0]}</div>`).join('')}</div></div>
     <div class="pcard"><h4>القرآن</h4><div class="tiles"><div class="tile"><b>${qn}</b>من ${Q.length} سورة</div><div class="tile"><b>${Object.values(S.q).reduce((a, b) => a + (b.stars || 0), 0)}</b>نجمة</div><div class="tile"><b>${reps}</b>آية مسموعة</div></div>
       <div class="qgrid">${Q.map((s, k) => `<div class="qg${qDone(k) ? ' d' : k === qf ? ' n' : ''}">${s.name}</div>`).join('')}</div></div>
+    <div class="pcard"><h4>الصلاة</h4><div class="tiles"><div class="tile"><b>${pCount()}</b>من ${PS.length} محطات</div><div class="tile"><b>${Object.values(S.p).reduce((a, b) => a + b, 0)}</b>نجمة</div><div class="tile"><b>${S.p[6] != null ? '✓' : '–'}</b>صلّى مع يونس</div></div>
+      <div class="pgrid">${PS.map((s, i) => `<div class="pg${pDone(i) ? ' d' : i === pFirst() ? ' n' : ''}">${s.t}</div>`).join('')}</div>
+      <p class="note">خطوات الوضوء والصلاة وأذكارها من صفة صلاة النبي ﷺ للشيخ ابن باز رحمه الله، والتشهد من صحيح البخاري (1202)، والصلاة الإبراهيمية من صحيح البخاري (3370)، والذكر بعد الوضوء من صحيح مسلم (234). الفاتحة والسور بصوت القارئ المختار.</p></div>
     <div class="pcard"><h4>القارئ</h4><div class="rlist">${RECITERS.map(r => `<button data-r="${r[0]}" class="${S.reciter === r[0] ? 'on' : ''}"><span>${r[1]}<small style="display:block">${r[2]}${LOCALQ.includes(r[0]) ? ' · يعمل دون إنترنت' : ''}</small></span></button>`).join('')}</div>
       <div class="prow" style="margin-top:8px"><span>الوقفة بين التكرارات</span></div><div class="seg" id="gapSeg">${[.5, 1, 2].map(v => `<button data-g="${v}" class="${S.gap === v ? 'on' : ''}">${v === .5 ? 'نصف ثانية' : v === 1 ? 'ثانية' : 'ثانيتان'}</button>`).join('')}</div></div>
     <div class="pcard"><h4>الإعدادات</h4>
       ${tog('optVoice', S.voice, 'صوت يونس', Object.keys(VO).length ? 'يونس يقرأ التعليمات والكلمات بصوته، والجمل تظهر مكتوبة أيضاً' : synth ? (arVoice ? 'صوت الجهاز مؤقتاً حتى يُسجَّل صوت يونس' : 'لا يوجد صوت عربي على هذا الجهاز: تظهر الجمل مكتوبة') : 'هذا المتصفح لا يدعم الصوت')}
       ${tog('optAllL', S.allL, 'فتح كل الحروف', 'للتجربة: يدخل الطفل أي حرف')}
       ${tog('optAllQ', S.allQ, 'فتح كل السور', 'للتجربة: يدخل الطفل أي سورة')}
-      <div class="prow"><span>مسح التقدّم<small>يرجع الطفل للبداية في الحروف والسور</small></span><button class="go alt" id="reset" style="font-size:17px;padding:8px 18px 6px"><span class="danger">مسح</span></button></div>
+      ${tog('optAllP', S.allP, 'فتح كل محطات الصلاة', 'للتجربة: يدخل الطفل أي محطة')}
+      <div class="prow"><span>صوت المرشد<small>${Object.keys(VM).length ? 'صوت ست أو صوت راجل للتعليمات والأذكار' : 'صوت الراجل قريباً'}</small></span></div><div class="seg" id="vgSeg"><button data-v="f" class="${S.vg !== 'm' ? 'on' : ''}">صوت ست</button><button data-v="m" class="${S.vg === 'm' ? 'on' : ''}"${Object.keys(VM).length ? '' : ' disabled style="opacity:.45"'}>صوت راجل</button></div>
+      <div class="prow"><span>مسح التقدّم<small>يرجع الطفل للبداية في الحروف والسور والصلاة</small></span><button class="go alt" id="reset" style="font-size:17px;padding:8px 18px 6px"><span class="danger">مسح</span></button></div>
       <p class="note">نص المصحف من مشروع تنزيل (tanzil.net) بالرسم العثماني دون أي تعديل. التلاوات من EveryAyah.com وتحتاج اتصالاً بالإنترنت. الرسومات من Microsoft Fluent Emoji (رخصة MIT).</p></div>`;
   $('kidName').oninput = e => { S.name = e.target.value.trim().slice(0, 20); save(); };
   $('kidBoy').onclick = () => { S.girl = false; save(); panel(); };
@@ -914,8 +1294,10 @@ function panel() {
   $('optVoice').onclick = () => { S.voice = !S.voice; save(); panel(); };
   $('optAllL').onclick = () => { S.allL = !S.allL; save(); panel(); };
   $('optAllQ').onclick = () => { S.allQ = !S.allQ; save(); panel(); };
+  $('optAllP').onclick = () => { S.allP = !S.allP; save(); panel(); };
+  $('vgSeg').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.disabled) return; S.vg = b.dataset.v; save(); panel(); say(G().good[0]); });
   $('reset').onclick = () => {
-    const r = $('reset'); if (r.dataset.sure) { S.done = {}; S.q = {}; save(); panel(); return; }
+    const r = $('reset'); if (r.dataset.sure) { S.done = {}; S.q = {}; S.p = {}; save(); panel(); return; }
     r.dataset.sure = '1'; r.innerHTML = '<span class="danger">متأكد؟ اضغط مرة أخرى</span>';
   };
 }
