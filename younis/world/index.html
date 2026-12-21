@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-180.png">
+<title>عالم يونس</title>
+<meta name="claude:search" content="A playable 3D Arabic alphabet game for small children: fly between toy islands, pick a letter, race down a road collecting the letters of a word, build words by dragging blocks, and drive a car, boat, train or rocket along the letter's shape with a finger, meet a word that starts with it, and pop balloons carrying the letter. A night sky of star-surahs teaches Juz Amma by heart. Bright toy-like look with a curly-haired boy as the guide. Arabic letter tracing game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:Baloo;src:url(lib/font.woff);font-weight:400 800;font-display:block}
+:root{color-scheme:light;--sun:#ffc400;--sun2:#ffe14a;--teal:#0f8f96;--teal2:#0a6a72;--ink:#3b2314;--red:#f4584a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--sun);color:var(--ink);font:700 18px/1.3 Baloo,"Baloo Bhaijaan 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@font-face{font-family:Quran;src:url(lib/quran.woff);font-display:block}
+</style>
+</head>
+<body>
+<style>
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 42%,var(--sun2),var(--sun) 62%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden}
+#rays{position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(#fff4 0 9deg,#fff0 9deg 18deg);animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,#0000 45%);mask:radial-gradient(circle,#000 10%,#0000 45%)}
+#splash img{position:relative;width:min(88vw,58vh);height:min(88vw,58vh);-webkit-mask:radial-gradient(circle at 50% 48%,#000 58%,#0000 70%);mask:radial-gradient(circle at 50% 48%,#000 58%,#0000 70%);animation:sway 4s ease-in-out infinite;transform-origin:50% 90%}
+#splash h1{position:relative;margin:-4vh 0 2.4vh;font-size:min(17vw,12vh);line-height:1;font-weight:800;color:#fff;text-shadow:0.075em 0.0em 0 var(--teal2),0.069em 0.029em 0 var(--teal2),0.053em 0.053em 0 var(--teal2),0.029em 0.069em 0 var(--teal2),0.0em 0.075em 0 var(--teal2),-0.029em 0.069em 0 var(--teal2),-0.053em 0.053em 0 var(--teal2),-0.069em 0.029em 0 var(--teal2),-0.075em 0.0em 0 var(--teal2),-0.069em -0.029em 0 var(--teal2),-0.053em -0.053em 0 var(--teal2),-0.029em -0.069em 0 var(--teal2),-0.0em -0.075em 0 var(--teal2),0.029em -0.069em 0 var(--teal2),0.053em -0.053em 0 var(--teal2),0.069em -0.029em 0 var(--teal2),0 .15em 0 #06484e}
+.big{position:relative;display:grid;place-items:center;width:min(27vw,15vh);height:min(27vw,15vh);border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff9a86,var(--red) 55%);box-shadow:inset 0 -.4em 0 #b9302b55,inset 0 .2em 0 #fff6,0 .5em 0 #a82a25,0 .9em 1.2em #7a450055;border:.28em solid #fff;animation:beat 1.4s ease-in-out infinite}
+.big svg{width:52%;height:52%;fill:#fff;margin-left:8%}
+.big:active{transform:translateY(.4em)}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes sway{0%,to{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) scale(1.02)}}
+@keyframes beat{50%{transform:scale(1.07)}}
+</style>
+<div id="splash"><div id="rays"></div><img src="i/younis.jpg" alt="يونس"><h1>عالم يونس</h1><button class="big" id="play" aria-label="ابدأ اللعب"><svg viewBox="0 0 24 24"><path d="M6 3.6c0-1.3 1.4-2 2.500-1.400l12 8.400c1 .7 1 2.100 0 2.800l-12 8.400C7.400 22.400 6 21.700 6 20.400z"/></svg></button></div>
+
+<style>
+#hud{position:fixed;inset:0;z-index:5;pointer-events:none}
+#hud button{pointer-events:auto}
+.row{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
+.rb{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#4fd0cf,var(--teal) 60%);border:4px solid #fff;box-shadow:inset 0 -5px 0 #0004,0 5px 0 var(--teal2),0 9px 14px #0003}
+.rb:active{transform:translateY(4px)}
+.rb svg{width:32px;height:32px;fill:#fff}
+#star{display:flex;align-items:center;gap:6px;height:52px;padding:0 16px 0 8px;border-radius:30px;background:#fff;box-shadow:0 5px 0 #d9b88a,0 9px 14px #0003;font-size:26px;font-weight:800}
+#star svg{width:38px;height:38px}
+#star.hit{animation:hit .4s}
+@keyframes hit{40%{transform:scale(1.25)}}
+#guide{position:absolute;right:12px;bottom:14px;display:flex;align-items:flex-end;gap:10px;max-width:calc(100% - 24px)}
+#face{flex:none;width:92px;height:92px;border-radius:50%;border:5px solid #fff;box-shadow:0 6px 0 #c98f00,0 11px 16px #0004;background:url(i/younis.jpg) 50% 40%/118%}
+#face.talk{animation:talk .32s ease-in-out infinite alternate}
+@keyframes talk{to{transform:translateY(-7px) rotate(-5deg)}}
+#say{background:#fff;border-radius:24px 24px 6px 24px;padding:9px 18px 7px;font-size:24px;font-weight:800;box-shadow:0 5px 0 #0002;margin-bottom:22px;transform-origin:100% 100%;transition:transform .25s cubic-bezier(.3,1.6,.6,1),opacity .2s}
+#say.off{transform:scale(0);opacity:0}
+#title{position:absolute;left:0;right:0;bottom:128px;text-align:center;font-size:min(12vw,58px);line-height:1.1;font-weight:800;color:#fff;text-shadow:0.07em 0.0em 0 #0a4f63,0.065em 0.027em 0 #0a4f63,0.049em 0.049em 0 #0a4f63,0.027em 0.065em 0 #0a4f63,0.0em 0.07em 0 #0a4f63,-0.027em 0.065em 0 #0a4f63,-0.049em 0.049em 0 #0a4f63,-0.065em 0.027em 0 #0a4f63,-0.07em 0.0em 0 #0a4f63,-0.065em -0.027em 0 #0a4f63,-0.049em -0.049em 0 #0a4f63,-0.027em -0.065em 0 #0a4f63,-0.0em -0.07em 0 #0a4f63,0.027em -0.065em 0 #0a4f63,0.049em -0.049em 0 #0a4f63,0.065em -0.027em 0 #0a4f63,0 .13em 0 #07394a;transition:opacity .2s}
+#title small{display:block;font-size:.5em}
+.ar{position:absolute;top:50%;margin-top:-36px;width:72px;height:72px}
+#next{left:10px}#prev{right:10px}
+#word{position:absolute;left:0;right:0;top:12%;display:grid;justify-items:center;color:#fff;font-size:min(17vw,96px);line-height:1.15;font-weight:800;text-shadow:0.06em 0.0em 0 var(--teal2),0.055em 0.023em 0 var(--teal2),0.042em 0.042em 0 var(--teal2),0.023em 0.055em 0 var(--teal2),0.0em 0.06em 0 var(--teal2),-0.023em 0.055em 0 var(--teal2),-0.042em 0.042em 0 var(--teal2),-0.055em 0.023em 0 var(--teal2),-0.06em 0.0em 0 var(--teal2),-0.055em -0.023em 0 var(--teal2),-0.042em -0.042em 0 var(--teal2),-0.023em -0.055em 0 var(--teal2),-0.0em -0.06em 0 var(--teal2),0.023em -0.055em 0 var(--teal2),0.042em -0.042em 0 var(--teal2),0.055em -0.023em 0 var(--teal2),0 .12em 0 #06484e;animation:drop .6s cubic-bezier(.3,1.6,.5,1)}
+#word img{width:min(46vw,34vh);filter:drop-shadow(0 12px 10px #0005);animation:beat 1.200s infinite}
+#word b{color:var(--sun2);font-weight:800}
+#slots{position:absolute;top:86px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px}
+#slots img{width:72px;height:72px;filter:drop-shadow(0 4px 3px #0004)}
+#slots i{font:800 34px/58px Baloo;width:54px;height:58px;text-align:center;border-radius:16px;background:#ffffffb0;color:#8b97a5;box-shadow:0 4px 0 #0002}
+#slots i.on{background:var(--sun);color:#fff;text-shadow:0 2px 0 #b97c00;animation:hit .4s}
+#slots i.now{background:#fff;color:var(--red);outline:4px solid var(--red);animation:beat 1s infinite}
+@keyframes drop{from{transform:scale(0) rotate(-14deg)}}
+#acts{position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center;gap:18px;animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+#acts .big{width:104px;height:104px;font-size:15px}
+#acts .again{background:radial-gradient(circle at 35% 25%,#4fd0cf,var(--teal) 60%);box-shadow:inset 0 .2em 0 #fff6,0 .5em 0 var(--teal2),0 .9em 1.2em #0004;width:80px;height:80px;align-self:center;animation:none}
+#acts .again svg{margin:0}
+#iris{position:fixed;left:50%;top:50%;z-index:15;width:0;height:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 300vmax var(--sun);transform:translate(-50%,-50%);visibility:hidden}
+@media (orientation:landscape) and (max-height:640px){#slots{top:14px}#title{bottom:22px;font-size:40px}#guide{bottom:10px}#face{width:76px;height:76px}#say{font-size:20px}#word{top:2%;font-size:60px;left:46%}#acts{bottom:20px;left:46%}}
+@media (prefers-reduced-motion:reduce){#rays,#splash img,.big{animation:none!important}}
+</style>
+<div id="hud" hidden>
+  <div class="row"><button class="rb" id="home" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M12 3 2.500 11.500c-.7.7-.3 1.500.6 1.500H5v6.500c0 .8.700 1.500 1.500 1.500H10v-5.500h4V21h3.500c.8 0 1.500-.7 1.500-1.500V13h1.900c.9 0 1.300-.8.6-1.500z"/></svg></button>
+  <div id="star"><svg viewBox="0 0 24 24"><path d="m12 1.800 3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.800l-6.300 3.400L7 14.100 1.800 9.200l7.100-.9z" fill="#ffc400" stroke="#d98e00" stroke-width="1.200" stroke-linejoin="round"/></svg><span id="n">0</span></div></div>
+  <div id="title" hidden></div>
+  <button class="rb ar" id="next" aria-label="الجزيرة التالية"><svg viewBox="0 0 24 24"><path d="M15.500 4 7 12l8.500 8" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="rb ar" id="prev" aria-label="الجزيرة السابقة"><svg viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div id="word" hidden></div><div id="acts" hidden></div><div id="slots" hidden></div>
+  <div id="guide"><button id="face" aria-label="اسمع يونس مرة أخرى"></button><div id="say" class="off" aria-live="polite"></div></div>
+</div>
+<style>
+#sura{position:fixed;z-index:4;left:10px;right:10px;top:36%;bottom:12px;display:flex;flex-direction:column;gap:8px;color:#fff}
+#sura .sh{display:flex;align-items:center;gap:8px}
+#sura h2{margin:0;flex:1;font-size:25px;line-height:1.1;font-weight:800;text-shadow:0 3px 0 #1c1550;white-space:nowrap}
+#sura .sh button{background:#ffffff26;border-radius:18px;padding:0 13px;height:44px;font-size:15px;white-space:nowrap}
+.vs{display:flex;gap:7px;overflow-x:auto;padding:4px 2px;scrollbar-width:none;touch-action:pan-x;flex:none}
+.vs button{flex:none;width:44px;height:44px;font:800 18px/44px Baloo;background:#ffffff30;border-radius:50%}
+.vs button.on{background:var(--sun);color:#7a4a00;box-shadow:0 0 14px #ffc40088}
+.vs button.now{outline:4px solid #fff;outline-offset:-1px}
+.mus{flex:1;min-height:0;position:relative;background:#fffaf0;color:#1f2a44;border-radius:28px;border:7px solid #0f8f96;box-shadow:inset 0 0 0 4px #ffc400,0 7px 0 #0a5560,0 12px 20px #0005;padding:14px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.bs{font:24px/1.9 Quran,serif;color:#0f8f96}.bs:empty{display:none}
+.ay{font-family:Quran,serif;font-weight:400;line-height:2;width:100%;transition:opacity .2s}
+.ay span{border-radius:.35em;padding:0 .06em;transition:background .25s,color .25s}
+.ay i{font:700 .55em/1.7em Baloo;font-style:normal;display:inline-block;min-width:1.9em;border:2px solid #d9a300;border-radius:50%;color:#a87500;vertical-align:middle}
+.ay.lit span{color:#0a6a72}.ay.dim{opacity:.45}
+.ay.hid span{display:inline-block;line-height:1.35;color:transparent!important;background:linear-gradient(#cfe3ff,#a9c8f5);border-radius:1em;margin:0 .08em}
+.ay.fin{font:800 38px/1.3 Baloo;color:var(--teal)}
+.ay.opt{font-size:23px;line-height:1.75;display:grid;gap:8px;touch-action:pan-y;overflow:auto;max-height:100%;align-content:start;padding-bottom:6px}.ay.opt b{font:800 20px Baloo;color:var(--teal)}
+.ay.opt button{font:inherit;background:#e5f6f5;border-radius:18px;padding:4px 10px;border:3px solid #bfe3e1;color:#1f2a44;line-height:2.1}
+.ay.opt .yes{background:#d8f7c4;border-color:#4fb53a}.ay.opt .no{opacity:.35}
+.stp{display:flex;gap:8px;min-height:50px}.stp:empty{display:none}
+.stp button{flex:1;min-height:50px;border-radius:18px;background:#ffffff26;display:flex;align-items:center;justify-content:center;gap:6px;font-size:17px;font-weight:800;white-space:nowrap}
+.stp svg{width:24px;height:24px}.stp .now{background:#fff;color:var(--teal2)}.stp .was{background:#4fb53a}
+.cta{display:flex;justify-content:center;align-items:center;gap:14px;min-height:92px;padding-inline-end:4px;padding-inline-start:96px;flex-wrap:nowrap}
+.cta .two{display:grid;justify-items:center;gap:2px}.lb{font-size:19px;line-height:1.2}.two .lb{font-size:16px}.er{margin:0;font-size:15px}
+.mb{flex:none;width:82px;height:82px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 25%,#ff9a86,var(--red) 55%);box-shadow:0 6px 0 #a82a25,0 10px 14px #0004}
+.mb svg{width:44px;height:44px}.mb.g{background:radial-gradient(circle at 35% 25%,#8fe06d,#4fb53a 60%);box-shadow:0 6px 0 #2f8420,0 10px 14px #0004}.mb.t{background:radial-gradient(circle at 35% 25%,#4fd0cf,var(--teal) 60%);box-shadow:0 6px 0 var(--teal2),0 10px 14px #0004}
+.two .mb{width:68px;height:68px}.two .mb svg{width:36px;height:36px}
+.mb.on{box-shadow:0 0 0 calc(4px + var(--l,0)*34px) #ff9a8666,0 6px 0 #a82a25}
+.mb:active{transform:translateY(4px)}
+body.sr #guide{bottom:20px}body.sr #face{width:78px;height:78px}body.sr #say{position:fixed;right:14px;top:calc(36% - 62px);margin:0;font-size:20px}
+@media (min-aspect-ratio:11/10){#sura{top:12px;left:92px;right:39%;bottom:12px}body.sr #say{top:80px;right:20px}.cta{padding-inline-start:0;min-height:86px}#sura h2{font-size:23px}body.sr .row{align-items:flex-start}body.sr #star{transform:scale(.72);transform-origin:0 0}}
+</style>
+<div id="sura" hidden></div>
+<div id="iris"></div>
+<script src="quran.js"></script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
