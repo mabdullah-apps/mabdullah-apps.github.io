@@ -149,5 +149,5 @@ export default function more(A) {
     const fin = async () => { mark('st', s.k); star(4); FX.win(); Y.pose('cheer'); for (let i = 0; i < 5; i++) confetti(rand(-2, 2), rand(1, 4), 1, 24, 8); $('pnx').classList.remove('hop'); await say('أحسنت يا بطل!', 'b_good4'); if (id === scr) A.go(si < STORY.length - 1 && !STORY.every(x => S.st[x.k]) ? () => story(si + 1) : stories); };
     setTimeout(() => { if (ok()) tell(); }, 800);
   }
-  return { nums, count, howmany, order, colours, items: (c, a) => items(c ? SHAP : COLS, a), sort, fit, duas, dua, stories, story, N: [12, 6, DUA.length, STORY.length], path, solid, pot };
+  return { nums, count, howmany, order, colours, items: (c, a) => items(c ? SHAP : COLS, a), sort, fit, duas, dua, stories, story, N: [12, 6, DUA.length, STORY.length], path, solid, pot, hub, field, herd, badge, lawn, sh };
 }

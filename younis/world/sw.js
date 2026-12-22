@@ -1,5 +1,5 @@
 /* Younis works without internet: the app itself is stored on install, the recitation right after (offline.js) */
-const V = '500d18b04b', APP = 'younis-app-' + V, QUR = 'younis-quran-1', FILES = ['./', 'amma.js', 'animals.bin', 'animals.js', 'game.js', 'head.bin', 'i/younis.jpg', 'index.html', 'letters.js', 'lib/RoundedBoxGeometry.js', 'lib/font.woff', 'lib/quran.woff', 'lib/three.module.min.js', 'more.js', 'offline.js', 'pack.json', 'parents.js', 'prayer.js', 'ptext.js', 'quran.js', 'younis.js'];
+const V = '3026a08e55', APP = 'younis-app-' + V, QUR = 'younis-quran-1', FILES = ['./', 'amma.js', 'animals.bin', 'animals.js', 'game.js', 'head.bin', 'i/younis.jpg', 'index.html', 'letters.js', 'lib/RoundedBoxGeometry.js', 'lib/font.woff', 'lib/quran.woff', 'lib/three.module.min.js', 'more.js', 'offline.js', 'pack.json', 'parents.js', 'prayer.js', 'ptext.js', 'quran.js', 'read.js', 'younis.js'];
 self.addEventListener('install', e => e.waitUntil(caches.open(APP).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('younis-app-') && n !== APP).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 /* media players ask for pieces of a file: answer them from the stored copy */
