@@ -30,7 +30,7 @@ function voice(k, text) {
     if (k.startsWith('en:')) return speak(k.slice(3)).then(res);
     if (!has(k) && packDone) { if (/^[dk]w?_/.test(k)) { stopVoice(); return setTimeout(res, 3500); } return speak(text || '', 1).then(res); }
     stopVoice(); let ok = false; const fin = () => { if (ok) return; ok = true; $('face').classList.remove('talk'); if (vEnd === fin) vEnd = null; res(); };
-    vEnd = fin; VA.onended = fin; VA.onerror = fin; setTimeout(fin, 6500);
+    vEnd = fin; VA.onended = fin; VA.onerror = fin; setTimeout(fin, 9500);
     $('face').classList.add('talk'); VA.src = url(`v/${k}.mp3`); VA.play().catch(() => setTimeout(fin, 900));
   });
 }
