@@ -3,7 +3,7 @@
    The app does not judge the recitation: the child hears his own voice, then the sheikh, and marks the verse himself (or a parent does). */
 import * as THREE from 'three';
 const Q = window.QURAN, BASM = Q[0].v[0];
-const SHEIKH = [['Minshawy_Murattal_128kbps', 'المنشاوي'], ['Husary_Muallim_128kbps', 'الحصري المعلّم'], ['Husary_128kbps', 'الحصري'], ['Alafasy_128kbps', 'العفاسي']];
+const SHEIKH = 'المنشاوي';
 const p3 = n => String(n).padStart(3, '0'), arn = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 /* the opening basmala is shown on its own line; the verse itself is never altered */
 const bare = t => t.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g, '');
@@ -11,10 +11,10 @@ const split = (s, i) => { const t = s.v[i]; if (i || s.n === 1) return ['', t]; 
 
 export default function amma(A) {
   const { $, wait, rand, pick, S, save, FX, say, G, ball, box, cyl, mesh, M, cloud, pop, confetti, star, anims, frame, younis, letterTex } = A;
-  S.q = S.q || {}; S.sheikh = S.sheikh || 0; S.rep = S.rep || 3;
+  S.q = S.q || {}; S.rep = S.rep || 3;
   try { const o = JSON.parse(localStorage.getItem('younis.v2') || '{}').q || {}; Q.forEach(s => { if (o[s.n] && o[s.n].mem && !S.q[s.n]) S.q[s.n] = s.v.map(() => 1); }); } catch (e) {}
   const rec = s => S.q[s.n] || (S.q[s.n] = s.v.map(() => 0)), cnt = s => (S.q[s.n] || []).filter(Boolean).length, full = s => cnt(s) === s.v.length;
-  const audioUrl = (s, a) => window.APP && window.APP.localQuran && window.APP.localQuran.includes(SHEIKH[S.sheikh][0]) ? `quran/${SHEIKH[S.sheikh][0]}/${p3(s)}${p3(a)}.mp3` : `https://everyayah.com/data/${SHEIKH[S.sheikh][0]}/${p3(s)}${p3(a)}.mp3`;
+  const audioUrl = (s, a) => `quran/${p3(s)}${p3(a)}.mp3`;
   const AU = new Audio(); let auEnd = null, scr = 0;
   const quiet = () => { const f = auEnd; auEnd = null; AU.pause(); if (f) f(false); };
   const play = u => new Promise(res => { quiet(); A.stopVoice(); let d = false; const fin = ok => { if (d) return; d = true; if (auEnd === fin) auEnd = null; res(ok); }; auEnd = fin; AU.onended = () => fin(true); AU.onerror = () => fin(null); AU.src = u; AU.play().catch(e => { if (e.name !== 'AbortError') fin(null); }); });
@@ -35,33 +35,34 @@ export default function amma(A) {
       const st = mesh(gm, on ? M('#ffd23f', { emissive: '#ffae00', emissiveIntensity: .65, roughness: .3 }) : part ? M('#ff9db8', { emissive: '#d84a7c', emissiveIntensity: .35 }) : M('#8f86e8', { emissive: '#4a3fc0', emissiveIntensity: .35 })); st.scale.setScalar(1.15); st.position.y = .45;
       const lb = mesh(new THREE.PlaneGeometry(4.2, 2.1), new THREE.MeshBasicMaterial({ map: nameTex(s.name, part || on ? `${arn(cnt(s))} من ${arn(s.v.length)}` : `${arn(s.v.length)} ${s.v.length > 10 ? 'آية' : 'آيات'}`), transparent: true, depthTest: false }), 0, -1.25, 1.1, false); lb.renderOrder = 5;
       g.add(c, st, lb); g.position.set(x, y, 0); g.i = i; st.root = lb.root = g; c.children.forEach(o => { o.root = g; hits.push(o); }); hits.push(st, lb); scene.add(g); anims.push(t => { st.rotation.y = Math.sin(t * (i === nxt ? 2.4 : .9) + i) * (i === nxt ? .7 : .35); if (i === nxt) st.scale.setScalar(1.2 + Math.sin(t * 4) * .1); }); });
-    const y = younis(1); y.scale.setScalar(.95); const [nx, ny] = at(nxt); y.position.set(nx + (nx > 0 ? -1.75 : 1.75), ny - .55, 1); scene.add(y); anims.push(t => { y.position.y = ny - .55 + Math.abs(Math.sin(t * 3)) * .18; y.head.rotation.z = Math.sin(t * 2) * .1; });
+    const y = younis({ robe: true, kufi: true, lod: 1, pose: 'wave' }); y.scale.setScalar(.44); const [nx, ny] = at(nxt); y.position.set(nx + (nx > 0 ? -1.75 : 1.75), ny - .75, 1); scene.add(y); anims.push(t => { y.position.y = ny - .75 + Math.abs(Math.sin(t * 3)) * .14; });
     const rows = Math.ceil(38 / C), low = 2.6 - (rows - 1) * dy; let cy = Math.min(1.2, ny - (wide ? 0 : 1.5)), vy = 0;
     const put = () => { cy = Math.max(low, Math.min(1.2, cy)); frame(0, cy, 0, wide ? 13 : 5, wide ? 6 : 9.5, 0); }; A.setRefit(put); put(); A.setEase(9);
     let py = 0, x0 = 0, mv = 0, down = false; const half = () => wide ? 6 : 9.5;
     A.input(e => { down = true; py = e.clientY; x0 = e.clientX; mv = 0; vy = 0; }, e => { if (!down) return; const d = (e.clientY - py) / innerHeight * 2 * half(); py = e.clientY; mv += Math.abs(d) * 20 + Math.abs(e.clientX - x0) * .1; x0 = e.clientX; cy += d; vy = d * 40; put(); }, e => { down = false; if (mv > 12) return; const h = A.ray(e).intersectObjects(hits)[0]; if (!h) return; const g = h.object.root; FX.ding(); confetti(g.position.x, g.position.y, 1, 16, 6); setTimeout(() => A.go(() => surah(g.i)), 220); });
     A.setTick((t, dt) => { if (!down && Math.abs(vy) > .05) { cy += vy * dt; vy *= Math.exp(-3 * dt); put(); } });
     const r = A.run(); setTimeout(() => { if (r === A.run()) say('اختر نجمة سورة لتحفظها', 'n_sky'); }, 700);
+    const of = document.createElement('div'); of.id = 'off'; document.body.append(of); const O = window.OFF, sh = () => { of.hidden = !O.all; of.className = O.ready ? 'ok' : ''; of.textContent = O.ready ? 'يعمل بدون إنترنت' : `حفظ التلاوة على الجهاز ${Math.floor(O.have / O.all * 100)}%`; }; O.on = sh; sh(); A.onLeave(() => { O.on = null; of.remove(); });
   }
 
   /* ---------- one surah ---------- */
   function surah(si) {
     A.setMode('surah'); const r = A.run(), s = Q[si], R = rec(s), live = () => r === A.run(); const scene = A.newScene('#2a1f73', '#a79ff0'); scene.fog = null; $('home').style.visibility = '';
     for (let i = 0; i < 110; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(rand(.04, .12), 5, 4), new THREE.MeshBasicMaterial({ color: pick(['#fff', '#ffe9a8', '#b9c8ff']) })); o.position.set(rand(-22, 22), rand(-14, 14), rand(-16, -8)); scene.add(o); }
-    const Y = younis(1); Y.scale.setScalar(1.85); const cl = cloud(); cl.scale.set(2.2, 1, 1.4); cl.position.set(0, -.75, -.2); const mo = crescent(.62); mo.position.set(-2.900, 2.300, -2.500);
+    const Y = younis({ robe: true, kufi: true, pose: 'book' }); Y.scale.setScalar(1.12); Y.position.y = -.42; { const mu = G(box(.62, .06, .86, '#0f7f58', -.3, 0, 0, .03), box(.62, .06, .86, '#0f7f58', .3, 0, 0, .03), box(.56, .07, .78, '#fffaf0', -.285, .04, 0, .03), box(.56, .07, .78, '#fffaf0', .285, .04, 0, .03)); mu.children[0].rotation.z = mu.children[2].rotation.z = -.16; mu.children[1].rotation.z = mu.children[3].rotation.z = .16; for (let i = 0; i < 6; i++) [-1, 1].forEach(s => { const l = box(.4, .012, .03, '#8a7a55', s * .29, .085, -.27 + i * .11, .004); l.rotation.z = s * .16; mu.add(l); }); mu.position.set(0, .98, .98); mu.rotation.x = .55; Y.add(mu); } const cl = cloud(); cl.scale.set(2.2, 1, 1.4); cl.position.set(0, -.75, -.2); const mo = crescent(.62); mo.position.set(-2.900, 2.300, -2.500);
     const lan = [-1, 1].map(k => { const l = G(cyl(.03, .03, 3, '#ffc400', 0, 2, 0, 6), cyl(.12, .42, .4, '#ffc400', 0, .45, 0, 8), mesh(new THREE.CylinderGeometry(.42, .34, .8, 8), M('#ffd98a', { emissive: '#ff9d2e', emissiveIntensity: .9 }), 0, -.15, 0), cyl(.34, .16, .2, '#ffc400', 0, -.65, 0, 8)); l.position.set(k * 3.6, 3.1, -1); scene.add(l); anims.push(t => { l.rotation.z = Math.sin(t * 1.3 + k) * .06; }); return l; }); void lan;
     const grp = G(Y, cl, mo); scene.add(grp);
     A.setRefit(() => { const wide = A.cam.aspect > 1.1; wide ? frame(-7.2, 1.3, 0, 12, 4.6, .04) : frame(0, -4.7, 0, 4.2, 9.3, .04); }); A.refit(); A.input(null, null, null);
-    let mood = 0, lvl = 0, missed = 0; A.setTick((t, dt) => { Y.head.rotation.z = Math.sin(t * (mood === 2 ? 5 : 1.8)) * (mood === 2 ? .12 : .07); Y.head.rotation.x = mood === 1 ? .16 + Math.sin(t * 1.5) * .05 : -.05; grp.position.y = Math.sin(t * 1.4) * .1; const m = $('mic'); if (m) m.style.setProperty('--l', lvl.toFixed(2)); void dt; });
+    let mood = 0, lvl = 0, missed = 0; A.setTick((t, dt) => { Y.lift = mood === 1 ? .12 : 0; Y.rest = mood === 2 ? .7 : .35; grp.position.y = Math.sin(t * 1.4) * .1; const m = $('mic'); if (m) m.style.setProperty('--l', lvl.toFixed(2)); void dt; });
     let v = R.findIndex(x => !x), tk = 0; if (v < 0) v = 0; let mode = 'idle', st = 0;
     const el = $('sura'); el.hidden = false; document.body.classList.add('sr'); const id = ++scr;
     const ok = t => live() && t === tk && id === scr;
     const stop = () => { tk++; quiet(); micOff(); lvl = 0; mood = 0; mode = 'idle'; };
     A.onLeave(() => { stop(); scr++; document.body.classList.remove('sr'); removeEventListener('resize', fit); el.hidden = true; el.innerHTML = ''; });
     const I = { ear: '<path d="M4 9v6h4l5 5V4L8 9z"/><path d="M16 8a5.500 5.500 0 0 1 0 8M18.500 5a9.500 9.500 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>', mic: '<rect x="8.500" y="2" width="7" height="12" rx="3.500"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>', mind: '<path d="M7 18a4.500 4.500 0 0 1-.6-8.950A6 6 0 0 1 18 8.500a4.800 4.800 0 0 1-.5 9.500z"/>', ok: '<path d="m4 13 5.500 5.500L20 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>', redo: '<path d="M12 5a7.500 7.500 0 1 0 7.200 9.500" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/><path d="m11 1 6 4-6 4z"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="2.500"/>' }, svg = k => `<svg viewBox="0 0 24 24" fill="currentColor">${I[k]}</svg>`;
-    el.innerHTML = `<div class="sh"><h2>سورة ${s.name}</h2><button id="shk"></button><button id="rp"></button></div><div class="vs" id="vs"></div><div class="mus"><div class="bs" id="bs"></div><div class="ay" id="ay"></div></div><div class="stp" id="stp"></div><div class="cta" id="cta"></div>`;
-    const head = () => { $('shk').textContent = 'الشيخ: ' + SHEIKH[S.sheikh][1]; $('rp').textContent = `تكرار ×${arn(S.rep)}`; };
-    $('shk').onclick = () => { stop(); FX.tap(); S.sheikh = (S.sheikh + 1) % SHEIKH.length; save(); head(); step(0); }; $('rp').onclick = () => { FX.tap(); S.rep = S.rep === 1 ? 3 : S.rep === 3 ? 5 : S.rep === 5 ? 7 : 1; save(); head(); };
+    el.innerHTML = `<div class="sh"><h2>سورة ${s.name}</h2><span id="shk"></span><button id="rp"></button></div><div class="vs" id="vs"></div><div class="mus"><div class="bs" id="bs"></div><div class="ay" id="ay"></div></div><div class="stp" id="stp"></div><div class="cta" id="cta"></div>`;
+    const head = () => { $('shk').textContent = 'الشيخ ' + SHEIKH; $('rp').textContent = `تكرار ×${arn(S.rep)}`; };
+    $('rp').onclick = () => { FX.tap(); S.rep = S.rep === 1 ? 3 : S.rep === 3 ? 5 : S.rep === 5 ? 7 : 1; save(); head(); };
     const dots = () => { $('vs').innerHTML = s.v.map((_, i) => `<button data-i="${i}" class="${R[i] ? 'on' : ''}${i === v ? ' now' : ''}" aria-label="الآية ${i + 1}">${arn(i + 1)}</button>`).join(''); const n = $('vs').querySelector('.now'); if (n) $('vs').scrollLeft += n.getBoundingClientRect().left - $('vs').getBoundingClientRect().left - $('vs').clientWidth / 2 + 24; };
     $('vs').onclick = e => { const b = e.target.closest('button'); if (!b) return; stop(); FX.tap(); v = +b.dataset.i; show(v); step(0); };
     /* the text, as large as fits */
@@ -71,7 +72,7 @@ export default function amma(A) {
     const cta = h => { $('cta').innerHTML = h; };
     const big = (k, c, label, idn) => `<button class="mb ${c}" id="${idn}" aria-label="${label}">${svg(k)}</button><b class="lb">${label}</b>`;
     function step(n, auto) { st = n; steps(); show(v, n === 2 ? 'hid' : ''); if (n === 0) { cta(big('ear', 'g', 'اسمع الشيخ', 'b0')); $('b0').onclick = listen; if (auto) listen(); } else { cta(big('mic', 'r', n === 1 ? 'اضغط وردّد الآية' : 'قلها من حفظك', 'mic')); $('mic').onclick = () => turn(n === 2); if (auto === 2) turn(n === 2); } }
-    async function sheikh(i, t, cls) { mood = 1; show(i, cls); const o = await play(audioUrl(s.n, i + 1)); mood = 0; if (!ok(t)) return false; if (o === null) { cta(`<p class="er">التلاوة محتاجة إنترنت. تأكد من الاتصال واضغط «اسمع».</p>${big('ear', 'g', 'اسمع الشيخ', 'b0')}`); $('b0').onclick = listen; return false; } return true; }
+    async function sheikh(i, t, cls) { mood = 1; show(i, cls); const o = await play(audioUrl(s.n, i + 1)); mood = 0; if (!ok(t)) return false; if (o === null) { cta(`<p class="er">لم تُحفظ هذه الآية على الجهاز بعد. اتصل بالإنترنت مرة واحدة واضغط «اسمع».</p>${big('ear', 'g', 'اسمع الشيخ', 'b0')}`); $('b0').onclick = listen; return false; } return true; }
     async function listen() {
       stop(); const t = tk; mode = 'play'; st = 0; steps(); cta(big('stop', 'g', 'إيقاف', 'b0')); $('b0').onclick = () => { stop(); FX.tap(); step(0); };
       /* tie this verse to the one before it */
@@ -120,5 +121,5 @@ export default function amma(A) {
     addEventListener('resize', fit); head(); steps(); show(v); cta(big('ear', 'g', 'اسمع الشيخ', 'b0')); $('b0').onclick = listen; if (document.fonts) document.fonts.load('30px Quran', 'بسم').then(() => { if (live()) show(v); });
     setTimeout(() => { if (live() && mode === 'idle') say(full(s) ? `راجع سورة ${s.name}` : `سورة ${s.name}`, 's' + p3(s.n)); }, 700);
   }
-  return { sky, surah };
+  return { sky, surah, play, quiet, audioUrl, text: (s, a) => split(Q.find(x => x.n === s), a - 1)[1] };
 }
